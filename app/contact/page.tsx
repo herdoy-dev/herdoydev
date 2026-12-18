@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { Mail, Clock, Globe, MessageSquare } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Section, Container } from "@/components/ui/section";
-import { Reveal } from "@/components/effects/reveal";
+import { Card } from "@/components/ui/card";
 import { ContactForm } from "@/features/contact/contact-form";
 import { JsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/constants/site";
-import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
+import { pageMetadata, breadcrumbSchema, contactPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
@@ -15,88 +14,80 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 });
 
-const perks = [
-  { icon: Mail, label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
-  { icon: Clock, label: "Response time", value: "Within 24 hours" },
-  { icon: Globe, label: "Availability", value: "Remote · Worldwide" },
+const details = [
+  { label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
+  { label: "Response time", value: "Within 24 hours" },
+  { label: "Availability", value: "Remote, worldwide" },
+];
+
+const nextSteps = [
+  "I review your message and reply within 24 hours.",
+  "We hop on a free consultation to scope the work.",
+  "You get a clear proposal, timeline, and quote.",
 ];
 
 export default function ContactPage() {
   return (
     <>
       <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Contact", path: "/contact" },
-        ])}
+        data={[
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+          contactPageSchema(),
+        ]}
       />
       <PageHeader
-        title={<>Let&apos;s build something <span className="text-gradient">amazing</span></>}
+        eyebrow="Contact"
+        color="orange"
+        title="Start a project"
         description="Tell me about your project and I'll get back to you within 24 hours with next steps."
       />
 
-      <Section className="pt-6">
+      <Section>
         <Container>
-          <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
-            <Reveal>
-              <div className="rounded-3xl border border-white/10 glass-strong p-7 sm:p-9">
+          <div className="grid gap-4 lg:grid-cols-[1fr_17rem] lg:items-start">
+            <div className="panel">
+              <h2 className="text-2xl sm:text-3xl">Project enquiry</h2>
+              <div className="mt-5">
                 <ContactForm />
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={0.1}>
-              <div className="flex flex-col gap-5">
-                <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7">
-                  <h2 className="font-display text-lg font-semibold">Get in touch</h2>
-                  <div className="mt-5 flex flex-col gap-5">
-                    {perks.map((p) => {
-                      const Icon = p.icon;
-                      const content = (
-                        <div className="flex items-center gap-3">
-                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500/15 text-brand-300">
-                            <Icon className="h-5 w-5" />
-                          </span>
-                          <span>
-                            <span className="block text-xs text-muted">{p.label}</span>
-                            <span className="block text-sm font-medium">{p.value}</span>
-                          </span>
-                        </div>
-                      );
-                      return p.href ? (
-                        <a key={p.label} href={p.href} className="transition-opacity hover:opacity-80">
-                          {content}
-                        </a>
-                      ) : (
-                        <div key={p.label}>{content}</div>
-                      );
-                    })}
-                  </div>
-                </div>
+            <div className="flex flex-col gap-4">
+              <Card color="pink" title="Get in touch">
+                <dl>
+                  {details.map((d) => (
+                    <div key={d.label} className="border-t-2 border-ink py-2 first:border-t-0">
+                      <dt className="text-sm">{d.label}</dt>
+                      <dd className="font-bold">
+                        {d.href ? (
+                          <a href={d.href} className="link break-all">
+                            {d.value}
+                          </a>
+                        ) : (
+                          d.value
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </Card>
 
-                <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-brand-700/30 to-ink-900 p-7">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-brand-200">
-                    <MessageSquare className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-semibold">
-                    What happens next?
-                  </h3>
-                  <ul className="mt-4 flex flex-col gap-3 text-sm text-muted">
-                    {[
-                      "I review your message and reply within 24 hours.",
-                      "We hop on a free consultation to scope the work.",
-                      "You get a clear proposal, timeline, and quote.",
-                    ].map((t, i) => (
-                      <li key={t} className="flex gap-3">
-                        <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500/20 font-mono text-[11px] text-brand-200">
-                          {i + 1}
-                        </span>
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </Reveal>
+              <Card color="lime" title="What happens next?">
+                <ol className="flex flex-col gap-2.5">
+                  {nextSteps.map((t, i) => (
+                    <li key={t} className="flex gap-3">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-white font-display font-bold">
+                        {i + 1}
+                      </span>
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ol>
+              </Card>
+            </div>
           </div>
         </Container>
       </Section>

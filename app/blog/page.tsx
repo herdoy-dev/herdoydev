@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/shared/page-header";
 import { Section, Container } from "@/components/ui/section";
-import { RevealGroup, Reveal } from "@/components/effects/reveal";
 import { BlogCard } from "@/components/shared/blog-card";
+import { cycleColor } from "@/components/ui/card";
 import { CTABanner } from "@/components/shared/cta-banner";
 import { JsonLd } from "@/components/shared/json-ld";
 import { blogPosts } from "@/constants/blog";
@@ -28,18 +28,21 @@ export default function BlogPage() {
         ]}
       />
       <PageHeader
-        title={<>Notes on <span className="text-gradient">building software</span></>}
-        description="Practical lessons from shipping real products — architecture, AI, performance, and the craft of engineering."
+        eyebrow="Blog"
+        color="orange"
+        title="Notes on building software"
+        description="Practical lessons from shipping real products: architecture, AI, performance and engineering practice."
       />
-      <Section className="pt-4">
+      <Section>
         <Container>
-          <RevealGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {blogPosts.map((post) => (
-              <Reveal as="div" key={post.slug}>
-                <BlogCard post={post} />
-              </Reveal>
+          <h2 className="sr-only">All posts</h2>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {blogPosts.map((post, i) => (
+              <li key={post.slug}>
+                <BlogCard post={post} color={cycleColor(i)} />
+              </li>
             ))}
-          </RevealGroup>
+          </ul>
         </Container>
       </Section>
       <CTABanner />

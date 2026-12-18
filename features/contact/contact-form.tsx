@@ -2,9 +2,9 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
-import { CheckCircle2, Send, AlertCircle } from "lucide-react";
 import { submitContact } from "@/actions/contact";
 import type { ContactFormState } from "@/schemas/contact";
+import { Button } from "@/components/ui/button";
 import { Label, Input, Textarea, Select, FieldError } from "@/components/ui/field";
 import { budgetOptions } from "@/constants/content";
 import { services } from "@/constants/services";
@@ -14,23 +14,9 @@ const initialState: ContactFormState = { status: "idle" };
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <button
-      type="submit"
-      disabled={pending}
-      className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-coral font-medium text-white shadow-[0_8px_30px_-8px_rgba(249,115,22,0.7)] transition-all hover:-translate-y-0.5 disabled:opacity-60 sm:w-auto sm:px-8"
-    >
-      {pending ? (
-        <>
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-          Sending…
-        </>
-      ) : (
-        <>
-          Send Message
-          <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </>
-      )}
-    </button>
+    <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
+      {pending ? "Sending…" : "Send message"}
+    </Button>
   );
 }
 
@@ -44,12 +30,9 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div className="flex flex-col items-center gap-4 rounded-2xl border border-green/30 bg-green/5 p-10 text-center">
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-green/15 text-green">
-          <CheckCircle2 className="h-7 w-7" />
-        </span>
-        <h3 className="font-display text-xl font-semibold">Message sent!</h3>
-        <p className="max-w-sm text-sm text-muted">{state.message}</p>
+      <div role="status" className="card bg-lime">
+        <h3 className="text-2xl">Message sent</h3>
+        <p className="mt-2">{state.message}</p>
       </div>
     );
   }
@@ -59,9 +42,8 @@ export function ContactForm() {
       {state.status === "error" && state.message && (
         <div
           role="alert"
-          className="flex items-center gap-2.5 rounded-xl border border-red/30 bg-red/5 px-4 py-3 text-sm text-red"
+          className="rounded-xl border-2 border-error bg-white px-4 py-3 font-bold text-error"
         >
-          <AlertCircle className="h-4 w-4 shrink-0" />
           {state.message}
         </div>
       )}
@@ -87,7 +69,7 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <Label htmlFor="budget" required>Project Budget</Label>
+          <Label htmlFor="budget" required>Project budget</Label>
           <Select id="budget" name="budget" defaultValue="" error={!!state.errors?.budget}>
             <option value="" disabled>Select a range</option>
             {budgetOptions.map((b) => (
@@ -97,7 +79,7 @@ export function ContactForm() {
           <FieldError>{state.errors?.budget}</FieldError>
         </div>
         <div>
-          <Label htmlFor="service" required>Service Interested In</Label>
+          <Label htmlFor="service" required>Service</Label>
           <Select id="service" name="service" defaultValue="" error={!!state.errors?.service}>
             <option value="" disabled>Select a service</option>
             {services.map((s) => (
@@ -114,8 +96,8 @@ export function ContactForm() {
         <FieldError>{state.errors?.message}</FieldError>
       </div>
 
-      <div className="flex items-center justify-between gap-4">
-        <p className="text-xs text-muted">I&apos;ll reply within 24 hours.</p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm">I&apos;ll reply within 24 hours.</p>
         <SubmitButton />
       </div>
     </form>

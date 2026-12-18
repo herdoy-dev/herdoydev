@@ -14,7 +14,6 @@ export interface Service {
   description: string;
   icon: LucideIcon;
   features: string[];
-  accent: string; // tailwind gradient classes
 }
 
 export interface ProjectShot {
@@ -31,8 +30,7 @@ export interface Project {
   year: string;
   summary: string;
   description: string;
-  thumbnail: string; // gradient token used for placeholder art
-  image?: string; // real cover screenshot; falls back to `thumbnail` gradient
+  image: string; // cover screenshot, path under /public
   technologies: string[];
   liveUrl?: string;
   githubUrl?: string;
@@ -41,8 +39,7 @@ export interface Project {
   features: string[];
   challenges: string[];
   results: { label: string; value: string }[];
-  gallery: string[]; // gradient tokens for screenshot placeholders
-  screenshots?: ProjectShot[]; // real screenshots; falls back to `gallery` gradients
+  screenshots: ProjectShot[];
 }
 
 export interface Stat {
@@ -52,17 +49,8 @@ export interface Stat {
   prefix?: string;
 }
 
-export interface Testimonial {
-  quote: string;
-  name: string;
-  role: string;
-  company: string;
-  rating: number;
-}
-
 export interface Tech {
   name: string;
-  icon: string; // simpleicons slug
 }
 
 export interface Value {
@@ -71,17 +59,9 @@ export interface Value {
   icon: LucideIcon;
 }
 
-export interface ExperienceItem {
-  period: string;
-  role: string;
-  company: string;
-  description: string;
-  highlights: string[];
-}
-
 export interface SkillGroup {
   category: string;
-  skills: { name: string; level: number }[];
+  skills: { name: string }[];
 }
 
 export interface BlogPost {
@@ -89,11 +69,12 @@ export interface BlogPost {
   slug: string;
   excerpt: string;
   content: string;
-  coverImage: string; // gradient token
   tags: string[];
   readingTime: number;
   publishedAt: string; // ISO
+  updatedAt?: string; // ISO; falls back to publishedAt
   author: string;
+  project?: string; // slug of the portfolio case study this post is about
 }
 
 export type LeadStatus = "New" | "Contacted" | "Qualified" | "Closed";

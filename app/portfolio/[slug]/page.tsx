@@ -2,17 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight, Check, ExternalLink, Zap } from "lucide-react";
 import { Container, Section } from "@/components/ui/section";
-import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
-import { Reveal, RevealGroup } from "@/components/effects/reveal";
 import { GithubIcon } from "@/components/icons/brand";
 import { CTABanner } from "@/components/shared/cta-banner";
 import { JsonLd } from "@/components/shared/json-ld";
-import { projects, getProject, gradientArt } from "@/constants/projects";
+import { projects, getProject } from "@/constants/projects";
+import { blogPosts } from "@/constants/blog";
 import { pageMetadata, projectSchema, breadcrumbSchema } from "@/lib/seo";
-import { cn } from "@/lib/utils";
+import { Card } from "@/components/ui/card";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -27,11 +25,11 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return {};
   return pageMetadata({
-    title: `${project.title} — Case Study`,
+    title: `${project.title} Case Study`,
     description: project.summary,
     path: `/portfolio/${project.slug}`,
     keywords: project.technologies,
-    image: null, // provided by the route-level opengraph-image
+    image: `/portfolio/${project.slug}/opengraph-image`,
   });
 }
 
@@ -43,6 +41,8 @@ export default async function ProjectPage({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
+
+  const relatedPost = blogPosts.find((post) => post.project === project.slug);
 
   return (
     <>
@@ -58,236 +58,172 @@ export default async function ProjectPage({
       />
 
       {/* hero */}
-      <section className="relative overflow-hidden pb-12 pt-32 sm:pt-40">
-        <div
-          aria-hidden
-          className={cn(
-            "pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b opacity-20 blur-2xl",
-            gradientArt[project.thumbnail]
-          )}
-        />
-        <Container className="relative z-10">
-          <Reveal>
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
-            >
-              <ArrowLeft className="h-4 w-4" /> Back to portfolio
+      <Container className="pt-4">
+        <section className="card bg-yellow px-5 py-7 sm:px-8 sm:py-9">
+          <p className="card-title">
+            <Link href="/portfolio" className="underline underline-offset-2 hover:no-underline">
+              Portfolio
             </Link>
-          </Reveal>
-          <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <Reveal className="max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge>{project.category}</Badge>
-                <span className="font-mono text-sm text-muted">{project.client} · {project.year}</span>
-              </div>
-              <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-6xl">
-                {project.title}
-              </h1>
-              <p className="mt-4 text-pretty text-lg leading-relaxed text-muted">
-                {project.summary}
-              </p>
-            </Reveal>
-            <Reveal delay={0.1} className="flex gap-3">
-              {project.liveUrl && (
-                <ButtonLink href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                  Live site <ExternalLink className="h-4 w-4" />
-                </ButtonLink>
-              )}
-              {project.githubUrl && (
-                <ButtonLink
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="secondary"
-                >
-                  <GithubIcon className="h-4 w-4" /> Code
-                </ButtonLink>
-              )}
-            </Reveal>
+            <span aria-hidden> · </span>
+            Case study
+          </p>
+          <h1 className="mt-2 text-5xl sm:text-6xl">{project.title}</h1>
+          <p className="mt-3 max-w-2xl text-pretty text-base sm:text-lg">{project.summary}</p>
+          <ul className="mt-4 flex flex-wrap gap-1.5">
+            <li className="chip">{project.category}</li>
+            <li className="chip">{project.client}</li>
+            <li className="chip">{project.year}</li>
+          </ul>
+          <div className="mt-5 flex flex-wrap gap-3">
+            {project.liveUrl && (
+              <ButtonLink href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                Visit live site
+              </ButtonLink>
+            )}
+            {project.githubUrl && (
+              <ButtonLink
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+              >
+                <GithubIcon className="h-4 w-4" /> Code
+              </ButtonLink>
+            )}
           </div>
+        </section>
+      </Container>
+
+      {/* cover screenshot */}
+      {project.image ? (
+        <Container className="pt-4">
+          <div className="frame aspect-[2/1] w-full border-[3px] shadow-[6px_6px_0_var(--color-ink)]">
+            <Image
+              src={project.image}
+              alt={`${project.title} homepage`}
+              fill
+              sizes="(min-width: 960px) 922px, calc(100vw - 1.5rem)"
+              className="object-cover object-top"
+              preload
+            />
+          </div>
+        </Container>
+      ) : null}
+
+      {/* results */}
+      <section aria-label="Results" className="pt-6">
+        <Container>
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {project.results.map((r, i) => (
+              <div
+                key={r.label}
+                className={[
+                  "card flex flex-col-reverse py-4 text-center",
+                  ["bg-pink", "bg-lime", "bg-teal"][i % 3],
+                ].join(" ")}
+              >
+                <dt className="card-title text-sm">{r.label}</dt>
+                <dd className="font-display text-4xl font-bold">{r.value}</dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </section>
 
-      {/* hero art */}
-      <Container>
-        <Reveal>
-          {project.image ? (
-            <div className="relative aspect-[16/8] w-full overflow-hidden rounded-3xl border border-white/10 bg-ink-950">
-              <Image
-                src={project.image}
-                alt={`${project.title} homepage`}
-                fill
-                sizes="(min-width: 1280px) 1152px, 100vw"
-                className="object-cover object-top"
-                loading="eager"
-                fetchPriority="high"
-              />
-            </div>
-          ) : (
-            <div
-              className={cn(
-                "relative aspect-[16/8] w-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br",
-                gradientArt[project.thumbnail]
-              )}
-            >
-              <div className="absolute inset-0 grid-bg opacity-30" />
-              <div className="absolute inset-0 bg-ink-950/20" />
-            </div>
-          )}
-        </Reveal>
-      </Container>
-
-      {/* results */}
-      <Section className="py-16">
-        <Container>
-          <RevealGroup className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-            {project.results.map((r) => (
-              <Reveal as="div" key={r.label}>
-                <div className="rounded-2xl border border-white/10 glass-strong p-7 text-center">
-                  <div className="font-display text-4xl font-bold tracking-tight text-gradient">
-                    {r.value}
-                  </div>
-                  <p className="mt-2 text-sm text-muted">{r.label}</p>
-                </div>
-              </Reveal>
-            ))}
-          </RevealGroup>
-        </Container>
-      </Section>
-
       {/* body */}
-      <Section className="py-8">
+      <Section className="pt-4">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
-            <div className="flex flex-col gap-12">
-              <Reveal>
-                <h2 className="font-display text-2xl font-semibold tracking-tight">Overview</h2>
-                <p className="mt-4 text-pretty leading-relaxed text-muted">{project.overview}</p>
-              </Reveal>
+          <div className="grid gap-4 lg:grid-cols-[1fr_16rem] lg:items-start">
+            <div className="panel flex flex-col gap-8">
+              <div>
+                <h2 className="text-2xl sm:text-3xl">Overview</h2>
+                <p className="mt-3 text-pretty text-base leading-[1.7]">{project.overview}</p>
+              </div>
 
-              <Reveal>
-                <h2 className="font-display text-2xl font-semibold tracking-tight">Key features</h2>
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div>
+                <h2 className="text-2xl sm:text-3xl">Key features</h2>
+                <ul className="mt-3 flex flex-col gap-2">
                   {project.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm text-foreground/90">
-                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500/20 text-brand-300">
-                        <Check className="h-3 w-3" />
-                      </span>
+                    <li key={f} className="rounded-xl border-2 border-ink bg-sky-light px-3.5 py-2">
                       {f}
                     </li>
                   ))}
                 </ul>
-              </Reveal>
+              </div>
 
-              <Reveal>
-                <h2 className="font-display text-2xl font-semibold tracking-tight">
-                  Challenges & solutions
-                </h2>
-                <ul className="mt-5 flex flex-col gap-4">
-                  {project.challenges.map((c) => (
-                    <li
-                      key={c}
-                      className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-                    >
-                      <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-amber/15 text-amber">
-                        <Zap className="h-4 w-4" />
+              <div>
+                <h2 className="text-2xl sm:text-3xl">Challenges and solutions</h2>
+                <ol className="mt-3 flex flex-col gap-3">
+                  {project.challenges.map((c, i) => (
+                    <li key={c} className="flex gap-3">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-ink bg-yellow font-display font-bold">
+                        {i + 1}
                       </span>
-                      <p className="text-sm leading-relaxed text-muted">{c}</p>
+                      <p className="pt-0.5">{c}</p>
                     </li>
                   ))}
-                </ul>
-              </Reveal>
+                </ol>
+              </div>
             </div>
 
             {/* sidebar */}
-            <aside className="lg:sticky lg:top-28 lg:self-start">
-              <Reveal>
-                <div className="rounded-2xl border border-white/10 glass-strong p-6">
-                  <h3 className="text-xs font-semibold uppercase tracking-widest text-muted">
-                    Technologies
-                  </h3>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {project.technologies.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-xs text-foreground/80"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm">
-                    <Row label="Client" value={project.client} />
-                    <Row label="Year" value={project.year} />
-                    <Row label="Category" value={project.category} />
-                  </div>
-                </div>
-              </Reveal>
+            <aside className="flex flex-col gap-4 lg:sticky lg:top-4">
+              <Card color="orange" title="Project facts">
+                <dl>
+                  <Row label="Client" value={project.client} />
+                  <Row label="Year" value={project.year} />
+                  <Row label="Category" value={project.category} />
+                </dl>
+              </Card>
+              <Card color="lime" title="Technologies">
+                <ul className="flex flex-wrap gap-1.5">
+                  {project.technologies.map((t) => (
+                    <li key={t} className="chip">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
             </aside>
           </div>
         </Container>
       </Section>
 
       {/* gallery */}
-      <Section className="py-12">
-        <Container>
-          <Reveal>
-            <h2 className="font-display text-2xl font-semibold tracking-tight">Screenshots</h2>
-          </Reveal>
-          {project.screenshots ? (
-            <RevealGroup className="mt-6 grid gap-6 sm:grid-cols-2">
-              {project.screenshots.map((shot) => (
-                <Reveal as="figure" key={shot.src}>
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-ink-950">
+      {project.screenshots && project.screenshots.length ? (
+        <Section>
+          <Container>
+            <h2 className="px-1 py-3 text-2xl sm:text-3xl">Screenshots</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {project.screenshots.map((shot, i) => (
+                <figure key={shot.src} className={`card p-3 ${["bg-yellow", "bg-pink", "bg-lime", "bg-orange", "bg-teal", "bg-sky-light"][i % 6]}`}>
+                  <div className="frame aspect-[2/1]">
                     <Image
                       src={shot.src}
                       alt={shot.alt}
                       fill
-                      sizes="(min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 960px) 428px, (min-width: 640px) calc(50vw - 3rem), calc(100vw - 3.25rem)"
                       className="object-cover object-top"
                     />
                   </div>
-                  <figcaption className="mt-3 text-sm text-muted">
-                    {shot.caption}
-                  </figcaption>
-                </Reveal>
+                  <figcaption className="px-1 pt-2.5 text-sm">{shot.caption}</figcaption>
+                </figure>
               ))}
-            </RevealGroup>
-          ) : (
-            <RevealGroup className="mt-6 grid gap-5 sm:grid-cols-3">
-              {project.gallery.map((g, i) => (
-                <Reveal as="div" key={i}>
-                  <div
-                    className={cn(
-                      "relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br",
-                      gradientArt[g]
-                    )}
-                  >
-                    <div className="absolute inset-0 grid-bg opacity-25" />
-                    <div className="absolute inset-0 bg-ink-950/25" />
-                  </div>
-                </Reveal>
-              ))}
-            </RevealGroup>
-          )}
-        </Container>
-      </Section>
+            </div>
+          </Container>
+        </Section>
+      ) : null}
 
-      {/* next project */}
-      <Container>
-        <Reveal>
-          <Link
-            href="/portfolio"
-            className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-white/20"
-          >
-            <span className="text-muted">Explore more projects</span>
-            <span className="flex items-center gap-2 font-display font-medium text-brand-300">
-              View all <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
+      {/* more projects */}
+      <Container className="flex flex-wrap items-center gap-x-5 gap-y-3 py-3">
+        <ButtonLink href="/portfolio" variant="secondary">
+          Explore more projects
+        </ButtonLink>
+        {relatedPost ? (
+          <Link href={`/blog/${relatedPost.slug}`} className="link">
+            Read the write-up: {relatedPost.title}
           </Link>
-        </Reveal>
+        ) : null}
       </Container>
 
       <CTABanner />
@@ -297,9 +233,9 @@ export default async function ProjectPage({
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between">
-      <span className="text-muted">{label}</span>
-      <span className="font-medium text-foreground/90">{value}</span>
+    <div className="flex items-baseline justify-between gap-3 border-t-2 border-ink py-1.5 first:border-t-0">
+      <dt className="text-sm">{label}</dt>
+      <dd className="text-right font-bold">{value}</dd>
     </div>
   );
 }

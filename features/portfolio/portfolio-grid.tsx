@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { ProjectCard } from "@/components/shared/project-card";
 import { projects, projectCategories } from "@/constants/projects";
+import { cycleColor } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { ProjectCategory } from "@/types";
 
@@ -17,25 +17,24 @@ export function PortfolioGrid() {
   return (
     <div>
       {/* filters */}
-      <div className="flex flex-wrap justify-center gap-2">
+      <div
+        role="group"
+        aria-label="Filter projects by category"
+        className="flex flex-wrap gap-2"
+      >
         {projectCategories.map((cat) => {
           const active = filter === cat;
           return (
             <button
               key={cat}
+              type="button"
               onClick={() => setFilter(cat)}
+              aria-pressed={active}
               className={cn(
-                "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                active ? "text-white" : "text-muted hover:text-foreground"
+                "rounded-full border-2 border-ink px-4 py-1 font-display text-[0.9375rem] font-bold uppercase tracking-[0.06em] text-ink shadow-[0_2px_0_var(--color-ink)]",
+                active ? "bg-yellow" : "bg-white hover:bg-sky-light"
               )}
             >
-              {active && (
-                <motion.span
-                  layoutId="portfolio-filter"
-                  className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-brand-600 to-brand-500"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
               {cat}
             </button>
           );
@@ -43,33 +42,17 @@ export function PortfolioGrid() {
       </div>
 
       {/* grid */}
-      <LayoutGroup>
-        <motion.div
-          layout
-          className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
-              <motion.div
-                key={project.slug}
-                layout
-                initial={{ opacity: 0, scale: 0.92 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.92 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <ProjectCard project={project} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-      </LayoutGroup>
+      <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {filtered.map((project) => (
+          <li key={project.slug}>
+            <ProjectCard project={project} color={cycleColor(projects.indexOf(project))} />
+          </li>
+        ))}
+      </ul>
 
-      {filtered.length === 0 && (
-        <p className="mt-16 text-center text-muted">
-          No projects in this category yet — check back soon.
-        </p>
-      )}
+      <p aria-live="polite" className="mt-5 font-bold">
+        {filtered.length === 0 ? "No projects in this category yet." : ""}
+      </p>
     </div>
   );
 }

@@ -5,29 +5,35 @@ import { blogPosts } from "@/constants/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
-  const now = new Date();
-
-  const routes = ["", "/services", "/portfolio", "/about", "/contact", "/blog"].map(
-    (path) => ({
-      url: `${base}${path}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: path === "" ? 1 : 0.8,
-    })
+  // Real change dates, not the build time: a sitemap whose every lastmod is
+  // "now" teaches crawlers to ignore the field.
+  const siteUpdated = new Date(siteConfig.updatedAt);
+  const latestPost = new Date(
+    Math.max(...blogPosts.map((p) => new Date(p.updatedAt ?? p.publishedAt).getTime()))
   );
 
-  const projectRoutes = projects.map((p) => ({
+  const routes: MetadataRoute.Sitemap = [
+    { url: base, lastModified: siteUpdated, changeFrequency: "monthly", priority: 1 },
+    { url: `${base}/services`, lastModified: siteUpdated, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/portfolio`, lastModified: siteUpdated, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/about`, lastModified: siteUpdated, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/contact`, lastModified: siteUpdated, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${base}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.8 },
+  ];
+
+  const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({
     url: `${base}/portfolio/${p.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
+    lastModified: siteUpdated,
+    changeFrequency: "monthly",
+    priority: 0.7,
+    images: p.screenshots?.map((shot) => `${base}${shot.src}`),
   }));
 
-  const blogRoutes = blogPosts.map((p) => ({
+  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((p) => ({
     url: `${base}/blog/${p.slug}`,
-    lastModified: new Date(p.publishedAt),
-    changeFrequency: "yearly" as const,
-    priority: 0.5,
+    lastModified: new Date(p.updatedAt ?? p.publishedAt),
+    changeFrequency: "yearly",
+    priority: 0.6,
   }));
 
   return [...routes, ...projectRoutes, ...blogRoutes];

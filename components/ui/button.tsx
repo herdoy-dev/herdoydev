@@ -3,23 +3,20 @@ import Link from "next/link";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
+/** Chunky pill buttons: black outline, flat fill, a hard edge underneath. */
 const buttonVariants = cva(
-  "group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium tracking-tight transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-ink text-center font-display font-bold uppercase tracking-[0.06em] shadow-[0_3px_0_var(--color-ink)] transition-transform duration-100 active:translate-y-[3px] active:shadow-none disabled:pointer-events-none disabled:opacity-60",
   {
     variants: {
       variant: {
-        primary:
-          "bg-gradient-to-r from-brand-600 to-coral text-white shadow-[0_8px_30px_-8px_rgba(249,115,22,0.7)] hover:shadow-[0_12px_40px_-6px_rgba(249,115,22,0.85)] hover:-translate-y-0.5",
-        secondary:
-          "glass text-foreground hover:bg-white/10 hover:-translate-y-0.5",
-        outline:
-          "border border-white/15 text-foreground hover:border-brand-400/60 hover:bg-brand-500/10",
-        ghost: "text-muted hover:text-foreground hover:bg-white/5",
+        primary: "bg-blue text-white hover:bg-blue-dark",
+        secondary: "bg-white text-ink hover:bg-sky-light",
+        yellow: "bg-yellow text-ink hover:bg-white",
       },
       size: {
-        sm: "h-9 px-4 text-sm",
-        md: "h-11 px-6 text-sm",
-        lg: "h-13 px-8 text-base py-3.5",
+        sm: "min-h-9 px-4 py-1 text-sm",
+        md: "min-h-11 px-5 py-1.5 text-[0.9375rem]",
+        lg: "min-h-12 px-7 py-2 text-lg",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

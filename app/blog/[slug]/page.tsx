@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Clock } from "lucide-react";
-import { Container, Section } from "@/components/ui/section";
-import { Badge } from "@/components/ui/badge";
-import { Reveal } from "@/components/effects/reveal";
+import { Container } from "@/components/ui/section";
 import { CTABanner } from "@/components/shared/cta-banner";
 import { JsonLd } from "@/components/shared/json-ld";
 import { blogPosts, getPost } from "@/constants/blog";
-import { pageMetadata, articleSchema, breadcrumbSchema } from "@/lib/seo";
-import { formatDate, cn } from "@/lib/utils";
-import { gradientArt } from "@/constants/projects";
+import { getProject } from "@/constants/projects";
+import { siteConfig } from "@/constants/site";
+import {
+  pageMetadata,
+  articleSchema,
+  breadcrumbSchema,
+  postFaqSchema,
+} from "@/lib/seo";
+import { formatDate } from "@/lib/utils";
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
@@ -31,8 +34,9 @@ export async function generateMetadata({
     keywords: post.tags,
     type: "article",
     publishedTime: post.publishedAt,
+    modifiedTime: post.updatedAt,
     tags: post.tags,
-    image: null, // provided by the route-level opengraph-image
+    image: `/blog/${post.slug}/opengraph-image`,
   });
 }
 
@@ -46,14 +50,14 @@ function PostBody({ content }: { content: string }) {
           return (
             <h2
               key={i}
-              className="mt-6 font-display text-2xl font-semibold tracking-tight text-foreground"
+              className="mt-4 text-2xl sm:text-[1.75rem]"
             >
               {block.replace(/^## /, "")}
             </h2>
           );
         }
         return (
-          <p key={i} className="text-pretty leading-relaxed text-muted">
+          <p key={i} className="text-pretty text-base leading-[1.7]">
             {renderInline(block)}
           </p>
         );
@@ -70,7 +74,7 @@ function renderInline(text: string) {
       return (
         <code
           key={i}
-          className="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-sm text-brand-200"
+          className="rounded-md border border-ink bg-sky-light px-1 font-mono text-[0.95em] font-bold"
         >
           {part.slice(1, -1)}
         </code>
@@ -78,7 +82,7 @@ function renderInline(text: string) {
     }
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={i} className="font-semibold text-foreground">
+        <strong key={i}>
           {part.slice(2, -2)}
         </strong>
       );
@@ -96,6 +100,9 @@ export default async function BlogPostPage({
   const post = getPost(slug);
   if (!post) notFound();
 
+  const project = post.project ? getProject(post.project) : undefined;
+  const faq = postFaqSchema(post);
+
   return (
     <>
       <JsonLd
@@ -106,61 +113,74 @@ export default async function BlogPostPage({
             { name: "Blog", path: "/blog" },
             { name: post.title, path: `/blog/${post.slug}` },
           ]),
+          ...(faq ? [faq] : []),
         ]}
       />
 
-      <section className="pt-32 sm:pt-40">
-        <Container className="max-w-3xl">
-          <Reveal>
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
-            >
-              <ArrowLeft className="h-4 w-4" /> Back to blog
-            </Link>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <div className="mt-6 flex flex-wrap items-center gap-2">
+      <article>
+        <Container className="pt-4">
+          <header className="card bg-orange px-5 py-7 sm:px-8 sm:py-9">
+            <p className="card-title">
+              <Link href="/blog" className="underline underline-offset-2 hover:no-underline">
+                Blog
+              </Link>
+            </p>
+            <h1 className="mt-2 max-w-3xl text-3xl sm:text-5xl">{post.title}</h1>
+            <p className="mt-4 font-bold">
+              By{" "}
+              <Link href="/about" rel="author" className="underline underline-offset-2 hover:no-underline">
+                {siteConfig.authorFullName}
+              </Link>
+              <span aria-hidden> · </span>
+              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+              {post.updatedAt && post.updatedAt !== post.publishedAt ? (
+                <>
+                  <span aria-hidden> · </span>
+                  Updated <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
+                </>
+              ) : null}
+              <span aria-hidden> · </span>
+              {post.readingTime} min read
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-1.5">
               {post.tags.map((t) => (
-                <Badge key={t}>{t}</Badge>
+                <li key={t} className="chip">
+                  {t}
+                </li>
               ))}
-            </div>
-            <h1 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              {post.title}
-            </h1>
-            <div className="mt-5 flex items-center gap-4 text-sm text-muted">
-              <span>By {post.author}</span>
-              <span>·</span>
-              <span>{formatDate(post.publishedAt)}</span>
-              <span>·</span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5" /> {post.readingTime} min read
-              </span>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+            </ul>
+          </header>
 
-      <Container className="mt-10 max-w-3xl">
-        <Reveal>
-          <div
-            className={cn(
-              "relative aspect-[16/7] w-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br",
-              gradientArt[post.coverImage]
-            )}
-          >
-            <div className="absolute inset-0 grid-bg opacity-25" />
+          <div className="panel mt-4">
+            <div className="mx-auto max-w-[42rem]">
+              <PostBody content={post.content} />
+              {project ? (
+                <aside className="card mt-8 bg-yellow px-5 py-4" aria-labelledby="case-study-heading">
+                  <h2 id="case-study-heading" className="card-title">
+                    Read the case study
+                  </h2>
+                  <p className="mt-2">{project.summary}</p>
+                  <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+                    <Link href={`/portfolio/${project.slug}`} className="link">
+                      {project.title} case study
+                    </Link>
+                    {project.liveUrl ? (
+                      <a href={project.liveUrl} className="link" target="_blank" rel="noopener">
+                        Visit {project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                      </a>
+                    ) : null}
+                  </p>
+                </aside>
+              ) : null}
+              <p className="mt-8">
+                <Link href="/blog" className="link">
+                  Back to blog
+                </Link>
+              </p>
+            </div>
           </div>
-        </Reveal>
-      </Container>
-
-      <Section className="py-12">
-        <Container className="max-w-3xl">
-          <Reveal>
-            <PostBody content={post.content} />
-          </Reveal>
         </Container>
-      </Section>
+      </article>
 
       <CTABanner title="Have a project in mind?" />
     </>

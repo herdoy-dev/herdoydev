@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Check, ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
-import { Section, Container } from "@/components/ui/section";
-import { Reveal } from "@/components/effects/reveal";
+import { Section, Container, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 import { CTABanner } from "@/components/shared/cta-banner";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -13,18 +11,19 @@ import {
   serviceCatalogSchema,
   faqSchema,
 } from "@/lib/seo";
-import { cn } from "@/lib/utils";
+import { Card, cycleColor } from "@/components/ui/card";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
-    "Custom web development, mobile apps, AI agents, API development, and e-commerce solutions — full-stack engineering services for startups and businesses.",
+    "Web development, mobile apps, AI agents, APIs, DevOps and cloud deployment, and e-commerce: full-stack engineering for startups and businesses.",
   path: "/services",
   keywords: [
     "Web Development Services",
     "Mobile App Development",
     "AI Agent Development",
     "API Development",
+    "DevOps and Cloud Deployment",
     "E-commerce Development",
   ],
 });
@@ -33,7 +32,7 @@ const process = [
   { step: "01", title: "Discover", text: "We align on goals, scope, and success metrics before a line of code." },
   { step: "02", title: "Design", text: "Architecture and UX designed for performance, scale, and clarity." },
   { step: "03", title: "Build", text: "Iterative delivery with transparent progress and tight feedback loops." },
-  { step: "04", title: "Launch & Scale", text: "Ship, monitor, and optimize — then grow with confidence." },
+  { step: "04", title: "Launch & Scale", text: "Ship, monitor and optimize after launch." },
 ];
 
 const faqs = [
@@ -78,110 +77,67 @@ export default function ServicesPage() {
         ]}
       />
       <PageHeader
-        title={<>Engineering services that <span className="text-gradient">move the needle</span></>}
-        description="From a single API to a full product build, I deliver senior-level engineering with agency polish. Here's how I can help."
+        eyebrow="Services"
+        color="yellow"
+        title="Engineering services"
+        description="From a single API to a full product build. Here is what I offer and how an engagement runs."
       >
-        <div className="mt-8">
+        <div className="mt-6">
           <ButtonLink href="/contact" size="lg">
-            Start Your Project
-            <ArrowRight className="h-4 w-4" />
+            Start a project
           </ButtonLink>
         </div>
       </PageHeader>
 
       {/* detailed services */}
-      <div className="py-10">
-        {services.map((service, i) => {
-          const Icon = service.icon;
-          return (
-            <Section key={service.slug} id={service.slug} className="scroll-mt-28 py-14">
-              <Container>
-                <div
-                  className={cn(
-                    "grid items-center gap-10 lg:grid-cols-2",
-                    i % 2 === 1 && "lg:[&>*:first-child]:order-2"
-                  )}
-                >
-                  <Reveal>
-                    <span className="font-mono text-sm text-muted">
-                      0{i + 1} / Service
-                    </span>
-                    <div
-                      className={cn(
-                        "mt-4 inline-grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-lg",
-                        service.accent
-                      )}
-                    >
-                      <Icon className="h-7 w-7" />
-                    </div>
-                    <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                      {service.title}
-                    </h2>
-                    <p className="mt-2 font-display text-lg text-brand-300">
-                      {service.tagline}
-                    </p>
-                    <p className="mt-4 max-w-lg text-pretty leading-relaxed text-muted">
-                      {service.description}
-                    </p>
-                    <ButtonLink href="/contact" variant="outline" className="mt-7 group">
-                      Discuss your project
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </ButtonLink>
-                  </Reveal>
+      <Container className="flex flex-col gap-4 pt-4">
+        {services.map((service, i) => (
+          <section key={service.slug} id={service.slug}>
+            <Card color={cycleColor(i + 1)} className="grid gap-5 sm:p-7 lg:grid-cols-[1.5fr_1fr]">
+              <div>
+                <p className="card-title">Service {i + 1}</p>
+                <h2 className="mt-2 text-3xl">{service.title}</h2>
+                <p className="mt-1 font-display text-lg font-medium">{service.tagline}</p>
+                <p className="mt-3 max-w-xl text-pretty text-base">{service.description}</p>
+                <ButtonLink href="/contact" variant="secondary" className="mt-5">
+                  Discuss your project
+                </ButtonLink>
+              </div>
 
-                  <Reveal delay={0.1}>
-                    <div className="relative overflow-hidden rounded-3xl border border-white/10 glass-strong p-7">
-                      <div
-                        className={cn(
-                          "pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-gradient-to-br opacity-30 blur-2xl",
-                          service.accent
-                        )}
-                      />
-                      <p className="relative text-xs font-semibold uppercase tracking-widest text-muted">
-                        What&apos;s included
-                      </p>
-                      <ul className="relative mt-5 grid gap-3 sm:grid-cols-2">
-                        {service.features.map((f) => (
-                          <li key={f} className="flex items-center gap-2.5 text-sm">
-                            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500/20 text-brand-300">
-                              <Check className="h-3 w-3" />
-                            </span>
-                            {f}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </Reveal>
-                </div>
-              </Container>
-            </Section>
-          );
-        })}
-      </div>
+              <div className="self-start rounded-2xl border-2 border-ink bg-white p-4">
+                <h3 className="card-title">What&apos;s included</h3>
+                <ul className="mt-2">
+                  {service.features.map((f) => (
+                    <li key={f} className="border-t-2 border-ink py-1.5 first:border-t-0">
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Card>
+          </section>
+        ))}
+      </Container>
 
       {/* process */}
       <Section>
         <Container>
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-              A process built for <span className="text-gradient">trust</span>
-            </h2>
-            <p className="mt-4 text-muted">
-              Predictable, transparent, and collaborative from kickoff to launch.
-            </p>
-          </Reveal>
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {process.map((p, i) => (
-              <Reveal as="div" key={p.step} delay={i * 0.05}>
-                <div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                  <span className="font-display text-3xl font-bold text-gradient-brand">
-                    {p.step}
-                  </span>
-                  <h3 className="mt-3 font-display text-lg font-semibold">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
-                </div>
-              </Reveal>
-            ))}
+          <div className="panel mt-3">
+            <SectionHeading
+              title="How an engagement runs"
+              description="Predictable, transparent, and collaborative from kickoff to launch."
+            />
+            <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {process.map((p, i) => (
+                <li key={p.step}>
+                  <Card color={cycleColor(i)} className="h-full">
+                    <span className="font-display text-3xl font-bold">{p.step}</span>
+                    <h3 className="card-title mt-1">{p.title}</h3>
+                    <p className="mt-2 text-sm">{p.text}</p>
+                  </Card>
+                </li>
+              ))}
+            </ol>
           </div>
         </Container>
       </Section>
@@ -189,26 +145,36 @@ export default function ServicesPage() {
       {/* FAQ */}
       <Section>
         <Container>
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-              Frequently asked <span className="text-gradient">questions</span>
-            </h2>
-            <p className="mt-4 text-muted">
-              The things founders and teams ask me most before we start.
-            </p>
-          </Reveal>
-          <div className="mx-auto mt-12 max-w-3xl divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-            {faqs.map((faq) => (
-              <details key={faq.question} className="group px-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-base font-medium marker:hidden">
-                  {faq.question}
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 text-brand-300 transition-transform duration-300 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="pb-5 text-sm leading-relaxed text-muted">{faq.answer}</p>
-              </details>
-            ))}
+          <div className="panel mt-3">
+            <SectionHeading
+              title="Frequently asked questions"
+              description="The things founders and teams ask me most before we start."
+            />
+            <div className="mt-5 flex flex-col gap-3">
+              {faqs.map((faq) => (
+                <details
+                  key={faq.question}
+                  className="group rounded-2xl border-2 border-ink bg-sky-light open:bg-yellow"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-4 py-3 font-display text-lg font-bold [&::-webkit-details-marker]:hidden">
+                    {faq.question}
+                    <span
+                      aria-hidden
+                      className="grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-white text-xl leading-none group-open:hidden"
+                    >
+                      +
+                    </span>
+                    <span
+                      aria-hidden
+                      className="hidden h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-white text-xl leading-none group-open:grid"
+                    >
+                      &minus;
+                    </span>
+                  </summary>
+                  <p className="px-4 pb-4">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </Container>
       </Section>

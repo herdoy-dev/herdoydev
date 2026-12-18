@@ -1,54 +1,41 @@
-import { ArrowRight, Calendar } from "lucide-react";
 import { Container } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
-import { Magnetic } from "@/components/ui/magnetic";
-import { Reveal } from "@/components/effects/reveal";
+import { Burst } from "@/components/shared/shapes";
+import { siteConfig } from "@/constants/site";
+import { palette } from "@/lib/palette";
 
 export function CTABanner({
-  title = "Let's Build Something Amazing Together",
-  description = "Have a product in mind? Let's turn it into something users love — fast, scalable, and beautifully engineered.",
+  title = "Have a project in mind?",
+  description = "Tell me what you are building. I reply within 24 hours with next steps.",
 }: {
   title?: string;
   description?: string;
 }) {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-3">
       <Container>
-        <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-brand-700/40 via-ink-900 to-ink-900 p-10 text-center sm:p-16">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -left-10 -top-10 h-64 w-64 rounded-full bg-brand-600/30 blur-3xl animate-glow-pulse"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 rounded-full bg-cyan/20 blur-3xl animate-glow-pulse"
-              style={{ animationDelay: "-2.5s" }}
-            />
-            <div className="absolute inset-0 grid-bg opacity-20" />
-
-            <div className="relative z-10 mx-auto max-w-2xl">
-              <h2 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-5xl">
-                {title}
-              </h2>
-              <p className="mx-auto mt-5 max-w-xl text-pretty text-muted sm:text-lg">
-                {description}
-              </p>
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Magnetic>
-                  <ButtonLink href="/contact" size="lg" className="group">
-                    Start Your Project
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </ButtonLink>
-                </Magnetic>
-                <ButtonLink href="/contact" size="lg" variant="secondary">
-                  <Calendar className="h-4 w-4" />
-                  Book a Free Consultation
-                </ButtonLink>
-              </div>
+        <div className="relative overflow-hidden rounded-3xl border-[3px] border-ink bg-blue px-5 py-8 text-white sm:px-8">
+          <Burst
+            size={150}
+            fill={palette.yellow}
+            className="absolute -right-6 -top-8 hidden rotate-6 md:block"
+          />
+          <div className="relative max-w-xl">
+            <h2 className="text-3xl sm:text-4xl">{title}</h2>
+            <p className="mt-3 text-pretty text-base sm:text-lg">{description}</p>
+            <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <ButtonLink href="/contact" size="lg" variant="yellow" className="focus-visible:outline-white">
+                Start a project
+              </ButtonLink>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="break-all font-bold underline underline-offset-2 hover:no-underline focus-visible:outline-white"
+              >
+                {siteConfig.email}
+              </a>
             </div>
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

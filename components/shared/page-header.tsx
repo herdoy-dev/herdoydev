@@ -1,36 +1,42 @@
 import { Container } from "@/components/ui/section";
-import { Reveal } from "@/components/effects/reveal";
+import { Star } from "@/components/shared/shapes";
+import { cn } from "@/lib/utils";
+import { palette } from "@/lib/palette";
+import type { CardColor } from "@/components/ui/card";
 
+const fills: Partial<Record<CardColor, string>> = {
+  yellow: "bg-yellow",
+  pink: "bg-pink",
+  orange: "bg-orange",
+  lime: "bg-lime",
+  teal: "bg-teal",
+};
+
+/** Page title banner: one bold card under the header bar. */
 export function PageHeader({
+  eyebrow,
   title,
   description,
+  color = "yellow",
   children,
 }: {
+  eyebrow?: string;
   title: React.ReactNode;
   description?: string;
+  color?: "yellow" | "pink" | "orange" | "lime" | "teal";
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden pb-10 pt-36 sm:pt-44">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-10 h-72 w-[40rem] max-w-full -translate-x-1/2 rounded-full bg-brand-600/20 blur-[120px]"
-      />
-      <Container className="relative z-10">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <Reveal delay={0.05}>
-            <h1 className="font-display text-4xl font-bold tracking-tight text-balance sm:text-6xl">
-              {title}
-            </h1>
-          </Reveal>
+    <section className="pt-4">
+      <Container>
+        <div className={cn("card relative overflow-hidden px-5 py-7 sm:px-8 sm:py-9", fills[color])}>
+          <Star size={56} className="absolute right-5 top-4 hidden rotate-12 sm:block" fill={palette.white} />
+          {eyebrow ? <p className="card-title mb-2">{eyebrow}</p> : null}
+          <h1 className="max-w-2xl text-4xl sm:text-5xl">{title}</h1>
           {description ? (
-            <Reveal delay={0.1}>
-              <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
-                {description}
-              </p>
-            </Reveal>
+            <p className="mt-3 max-w-2xl text-pretty text-base sm:text-lg">{description}</p>
           ) : null}
-          {children ? <Reveal delay={0.15}>{children}</Reveal> : null}
+          {children}
         </div>
       </Container>
     </section>

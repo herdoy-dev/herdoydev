@@ -4,6 +4,7 @@ import {
   Bot,
   Plug,
   ShoppingCart,
+  Server,
   type LucideIcon,
 } from "lucide-react";
 import type { Service } from "@/types";
@@ -16,7 +17,6 @@ export const services: Service[] = [
     description:
       "From SaaS platforms to internal dashboards, I architect performant, maintainable web applications that scale with your business.",
     icon: Code2,
-    accent: "from-brand-600 to-brand-500",
     features: ["SaaS", "CRM", "ERP", "Dashboards", "Marketplaces", "Enterprise Systems"],
   },
   {
@@ -24,9 +24,8 @@ export const services: Service[] = [
     title: "Mobile App Development",
     tagline: "Native-grade apps, cross-platform speed",
     description:
-      "Beautiful, fast mobile experiences for iOS and Android — built once, deployed everywhere with React Native and Flutter.",
+      "Fast mobile apps for iOS and Android, built once and shipped to both with React Native or Flutter.",
     icon: Smartphone,
-    accent: "from-cyan to-green",
     features: ["iOS", "Android", "React Native", "Flutter", "Cross Platform"],
   },
   {
@@ -34,9 +33,8 @@ export const services: Service[] = [
     title: "AI Agent Development",
     tagline: "Autonomous systems that do real work",
     description:
-      "Custom AI agents and automation that plug into your stack — support, sales, internal ops, and knowledge retrieval that actually ships.",
+      "Custom AI agents and automation that plug into your stack: support, sales, internal operations and knowledge retrieval.",
     icon: Bot,
-    accent: "from-brand-500 to-cyan",
     features: [
       "Customer Support Agents",
       "Sales Agents",
@@ -50,19 +48,33 @@ export const services: Service[] = [
     title: "API Development",
     tagline: "The connective tissue of your product",
     description:
-      "Robust, well-documented REST APIs and third-party integrations — including payments — designed for reliability and growth.",
+      "Well-documented REST APIs and third-party integrations, including payments, designed for reliability and growth.",
     icon: Plug,
-    accent: "from-amber to-red",
     features: ["REST APIs", "Third Party Integrations", "Payment Systems"],
+  },
+  {
+    slug: "devops",
+    title: "DevOps & Cloud Deployment",
+    tagline: "From a repository to a running, monitored service",
+    description:
+      "I set up the servers, pipelines and networking a product runs on: Linux hosts, Nginx, Docker, CI/CD, DNS and CDN, on AWS, DigitalOcean, Cloudflare or Netlify.",
+    icon: Server,
+    features: [
+      "Linux Servers",
+      "Nginx",
+      "Docker",
+      "CI/CD Pipelines",
+      "AWS / DigitalOcean",
+      "Cloudflare DNS & Tunnels",
+    ],
   },
   {
     slug: "ecommerce",
     title: "E-commerce Solutions",
     tagline: "Stores that convert and scale",
     description:
-      "High-converting storefronts on Shopify, WooCommerce, or fully custom — optimized for performance, SEO, and revenue.",
+      "Storefronts on Shopify, WooCommerce or a fully custom build, optimised for performance, SEO and revenue.",
     icon: ShoppingCart,
-    accent: "from-green to-cyan",
     features: ["Shopify", "WooCommerce", "Custom Stores"],
   },
 ];

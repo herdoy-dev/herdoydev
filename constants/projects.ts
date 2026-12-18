@@ -9,20 +9,231 @@ export const projectCategories: (ProjectCategory | "All")[] = [
   "E-commerce",
 ];
 
-/**
- * Gradient presets used as placeholder art for thumbnails & galleries.
- * Keys are arbitrary labels; all tuned to the sunset (orange/coral/pink + cyan) palette.
- */
-export const gradientArt: Record<string, string> = {
-  violet: "from-brand-600 via-coral to-pink",
-  cyan: "from-cyan via-brand-500 to-coral",
-  emerald: "from-amber via-coral to-cyan",
-  sunset: "from-amber via-coral to-red",
-  aurora: "from-brand-600 via-pink to-cyan",
-  nebula: "from-brand-800 via-coral to-amber",
-};
-
 export const projects: Project[] = [
+  {
+    slug: "velements",
+    title: "Velements",
+    client: "Velements",
+    category: "Web Apps",
+    year: "2026",
+    summary:
+      "A free motion graphics editor and library that runs in a browser tab: 1,635 editable animations, exported as MP4, transparent WebM or PNG sequences up to 8K.",
+    description:
+      "An editor and library of original motion graphics for video editors and stock footage sellers. Pick a preset, change the text, colours, fonts and timing, and render the clip on your own machine with no account and no watermark.",
+    image: "/projects/velements/cover.jpg",
+    technologies: [
+      "Next.js",
+      "React",
+      "Canvas",
+      "WebCodecs",
+      "MP4",
+      "WebM (alpha)",
+      "Nginx",
+    ],
+    liveUrl: "https://velements.store/",
+    featured: true,
+    overview:
+      "Most video editors need a lower third, a logo reveal or an animated chart far more often than they need a motion design tool. Velements is a library of 1,635 original animations across 70 categories, each one opened in an editor that runs entirely in the browser. You retype the text, pick a font, set colours and background, change duration and easing, choose one of four aspect ratios, and export an MP4, a WebM with a real alpha channel or a PNG sequence at up to 8K. The decision the whole product rests on is that every animation is written as code and drawn live on a canvas, and that preview and export both happen on the visitor's own machine through WebCodecs. Nothing the user types or uploads is sent to a server, there is no account, and the clips come with a free, perpetual commercial licence that allows client work and resale on stock marketplaces.",
+    features: [
+      "1,635 editable animations in 70 categories, grouped into eight families from text and titles to data charts and transitions",
+      "An in-browser editor with live preview: text, font, weight, size, colours, background, duration and easing",
+      "Export as MP4, transparent WebM or PNG sequence at 720p, 1080p, 4K or 8K, with no watermark",
+      "Four aspect ratios for every preset: 16:9, 9:16, 1:1 and 4:5",
+      "A timeline with text and logo, background and audio tracks for building a clip around a preset",
+      "Collections for YouTube, social media, finance and business, e-commerce, podcasts and streaming",
+      "A free, perpetual commercial licence that covers client work and selling the rendered clip",
+    ],
+    challenges: [
+      "Rendering had to happen on the visitor's machine. Preview and export both run in the browser through WebCodecs, so text, logos and images are never uploaded. That choice is what makes the product free to run at any volume: a render costs the server nothing, so there is no quota to meter and no reason to ask for an account.",
+      "A library this size could not be a pile of video files. Every preset is written as code and drawn on a canvas, which is why one animation can be retyped, recoloured, retimed and reframed for four aspect ratios instead of shipping as a fixed clip per variation. It also keeps the catalogue original: no template packs and no third-party logos.",
+      "The licence had to be simple enough to trust. Stock sellers need to know they can upload what they export, so the terms are stated plainly: worldwide, perpetual and royalty-free, client work and stock marketplaces allowed, and the only things held back are reselling the presets or the editor themselves and claiming exclusive rights over a clip.",
+      "Free still has to be paid for. Some pages carry Google AdSense to cover hosting, and the site says so on its About page. There is no tracking pixel and no analytics script of its own, only anonymous counts of visits per country and downloads per day.",
+    ],
+    results: [
+      { label: "Editable animations", value: "1,635" },
+      { label: "Categories", value: "70" },
+      { label: "Max export", value: "8K" },
+    ],
+    screenshots: [
+      {
+        src: "/projects/velements/cover.jpg",
+        alt: "Velements landing hero reading 'Editable motion graphics. Right in your browser.' with Start Free and Browse the library buttons",
+        caption: "The whole offer in the hero: free, no sign-up, up to 8K, no watermark",
+      },
+      {
+        src: "/projects/velements/editor.jpg",
+        alt: "Velements editor with a Word Slide Up text animation in the preview, a customise panel for text, font and colours on the left, and a timeline below",
+        caption: "The editor: controls on the left, live preview in the middle, timeline underneath",
+      },
+      {
+        src: "/projects/velements/library.jpg",
+        alt: "Velements library page headed '1635 editable animations' with collection chips, a search field and category filters",
+        caption: "The library, searchable across 70 categories and six collections",
+      },
+      {
+        src: "/projects/velements/how-it-works.jpg",
+        alt: "Landing page steps showing Customize it and Export cards with format, aspect ratio and resolution options",
+        caption: "Choose, customise, export: the three steps the product is built around",
+      },
+      {
+        src: "/projects/velements/controls.jpg",
+        alt: "Editor illustration with colour sliders, an aspect ratio panel, export format and resolution controls and an easing curve",
+        caption: "Colour, aspect ratio, format, resolution and easing, all editable per clip",
+      },
+      {
+        src: "/projects/velements/about.jpg",
+        alt: "Velements About page headed 'An animation studio that fits in a browser tab'",
+        caption: "The About page explains how the library is made and how the site is paid for",
+      },
+    ],
+  },
+  {
+    slug: "toolsgun",
+    title: "toolsgun",
+    client: "toolsgun",
+    category: "Web Apps",
+    year: "2026",
+    summary:
+      "376 free online tools in 20 categories, from PDF and image editing to calculators and developer utilities, that run in the browser with no account.",
+    description:
+      "A collection of small, single-purpose tools for everyday jobs: compress a PDF, resize an image, count words, work out a percentage. Almost every tool processes files on the visitor's own device, so nothing is uploaded.",
+    image: "/projects/toolsgun/cover.jpg",
+    technologies: ["Next.js", "React", "Cloudflare", "Web APIs", "AI features"],
+    liveUrl: "https://toolsgun.com/",
+    featured: true,
+    overview:
+      "Small jobs should not need an account. toolsgun is a collection of 376 free tools across 20 categories: images, PDF, text, developer utilities, calculators, science, medical, business, security, media and more. You open a tool, give it a file or some text, and the result appears on the same page, ready to copy or save. The rule the site is built on is that almost every tool works on your own device, inside the browser, so files and text are not uploaded. The few features that do need a server, such as the AI tools, live prices and DNS lookup, are listed on the privacy page and carry a daily limit. There is no paid plan, no sign-up, no watermark and no adverts, and the tools work on a phone, a tablet or a computer.",
+    features: [
+      "376 tools in 20 categories, with one search box and a keyboard shortcut across all of them",
+      "On-device processing: files and text stay in the browser for almost every tool",
+      "A 14-tool PDF suite covering merge, split, organise, crop, compress, unlock, edit and conversion",
+      "28 image tools including resize, convert, compress, background removal and an AI upscaler",
+      "66 calculators with worked examples and published formulas, plus 12 clinical calculators",
+      "26 developer tools such as a JWT decoder, regex tester, diff checker and SQL formatter",
+      "AI-backed writing and image tools with a daily limit instead of a paywall",
+    ],
+    challenges: [
+      "The privacy claim had to be true for the heavy tools, not only the easy ones. Compress PDF takes a file of up to 100 MB and re-encodes its images in the browser, with Light, Balanced and Strong presets or a custom setting from 50 to 300 ppi and quality 10 to 95. Doing that on the device is what lets the page say that files stay there and nothing is uploaded.",
+      "A calculator is only useful if the number is right. Calculators cite the published formula they use and show a worked example, and automated tests check those figures each time the site is built, so a change to one tool cannot quietly break another's arithmetic.",
+      "Honesty about the exceptions. A few features cannot run on the device: AI tools, live prices and DNS lookup need a server. Rather than blur the line, the site names them on its privacy page and gives them a daily limit, and the medical calculators carry their own disclaimer.",
+      "Hundreds of tools still have to be findable. Every tool has its own page under one URL pattern, every category has an index, and a tool can sit in more than one category, which is why the per-category counts add up to more than the 376 unique tools.",
+    ],
+    results: [
+      { label: "Tools", value: "376" },
+      { label: "Categories", value: "20" },
+      { label: "Accounts needed", value: "0" },
+    ],
+    screenshots: [
+      {
+        src: "/projects/toolsgun/cover.jpg",
+        alt: "toolsgun homepage reading 'Free online tools, no account needed' with a search box, a stats row showing 376 tools and 20 categories, and a category grid",
+        caption: "The homepage: search first, then the numbers, then every category",
+      },
+      {
+        src: "/projects/toolsgun/pdf-category.jpg",
+        alt: "toolsgun PDF tools page listing Merge PDF, Organize PDF, Split PDF, Compress PDF, PDF Editor, PDF to Word and other tools",
+        caption: "A category index: the 14 PDF tools, each with a one-line description",
+      },
+      {
+        src: "/projects/toolsgun/compress-pdf.jpg",
+        alt: "Compress PDF tool with a drop zone, a Choose file button and a note that files stay on your device",
+        caption: "Compress PDF: one drop zone, and the privacy note right under the button",
+      },
+      {
+        src: "/projects/toolsgun/word-counter.jpg",
+        alt: "Word Counter tool with a text area and live counts for words, characters, sentences, paragraphs, reading time and speaking time",
+        caption: "Word Counter: the text on the left, every count live on the right",
+      },
+      {
+        src: "/projects/toolsgun/all-tools.jpg",
+        alt: "toolsgun full tool index showing the Images, PDF and Data sections with tool names in four columns",
+        caption: "The full index, so any tool is one scroll or one search away",
+      },
+      {
+        src: "/projects/toolsgun/about.jpg",
+        alt: "About toolsgun page stating that Md Herdoy Almamun builds and runs the site, with a table of contents",
+        caption: "The About page: who builds it, how tools are made and how it is paid for",
+      },
+    ],
+  },
+  {
+    slug: "logitatlas",
+    title: "LogitAtlas",
+    client: "LogitAtlas",
+    category: "SaaS",
+    year: "2026",
+    summary:
+      "A B2B data marketplace where companies license the operational data they already hold to AI teams, negotiate in the app and get paid through Stripe escrow.",
+    description:
+      "A two-sided marketplace for company data: sellers list corpora and agent environments, buyers bid and negotiate, and every order is paid into escrow and released on delivery.",
+    image: "/projects/logitatlas/cover.jpg",
+    technologies: [
+      "Next.js",
+      "React",
+      "Stripe",
+      "Stripe Connect",
+      "DigitalOcean",
+      "R2 file storage",
+      "Resend",
+      "AES-256-GCM",
+    ],
+    liveUrl: "https://logitatlas.com/",
+    featured: true,
+    overview:
+      "Companies sit on support conversations, transaction history, documents and telemetry that AI teams want to license, and neither side has a safe way to do the deal. LogitAtlas is a B2B data marketplace built around that gap. A seller lists a dataset and its licence terms for free, a buyer messages them and places a bid, and once a price is agreed the buyer pays by card into Stripe escrow. The data is then delivered in one of three ways, and the money is released when the buyer confirms or when the 72-hour review window closes. The platform takes a 10% commission from the seller on completed orders and adds no fee for the buyer. Listings come in two kinds: corpora, and environments such as agent gyms, graded task sets and held-out benchmarks. Sellers keep ownership of their data throughout, and the platform never resells it or trains on it. LogitAtlas was founded by Abhishek Dodda; I worked on the engineering.",
+    features: [
+      "Marketplace search by sector, source systems, team size, country and keyword",
+      "Two listing types: corpora and agent environments, plus a request-data board for buyers",
+      "In-app negotiation: message the seller, place a bid, counter or accept",
+      "Stripe escrow on every order, released on buyer confirmation or after a 72-hour review window",
+      "Three delivery modes: secure file transfer with signed expiring URLs and checksums, a seller-hosted link revealed after payment, or scoped API credentials",
+      "Payouts to the seller's Stripe Connect account, with a payout calculator on the pricing page",
+      "Company workspaces with owner, admin and member roles, and an audit log of bids, orders and payouts",
+    ],
+    challenges: [
+      "Neither side will go first. A buyer will not pay before seeing the data, and a seller will not hand it over before being paid. Escrow resolves it: the buyer's payment is held in Stripe until delivery, then released when the buyer confirms or automatically once the 72-hour review window passes. If the buyer disputes the delivery, a person reviews it.",
+      "Delivery is not one thing. Some sellers can upload files, some host the data themselves, and some can only grant API access. So an order supports three modes: files in object storage served through signed, expiring URLs with checksums; an external link that is revealed only after payment; and API credentials that are encrypted at rest with AES-256-GCM and can be rotated or revoked.",
+      "Card data must never touch the application. Card details are entered into Stripe's own fields, every webhook is checked against Stripe's signature before it changes an order, and payouts go only to a Stripe Connect account that has passed Stripe's verification.",
+      "A marketplace for private data has to be explicit about personal data. Each listing states a personal-data level and the de-identification method used, sellers are responsible for removing or de-identifying personal data before listing, and sample listings are clearly labelled as samples so a browsing buyer is never misled.",
+    ],
+    results: [
+      { label: "Listing fee", value: "$0" },
+      { label: "Seller commission", value: "10%" },
+      { label: "Escrow review window", value: "72h" },
+    ],
+    screenshots: [
+      {
+        src: "/projects/logitatlas/cover.jpg",
+        alt: "LogitAtlas homepage hero reading 'Monetize the data you already have' above four steps: List, Negotiate, Escrow, Get paid",
+        caption: "The homepage: the pitch, then the four steps of a deal",
+      },
+      {
+        src: "/projects/logitatlas/marketplace.jpg",
+        alt: "LogitAtlas marketplace page headed 'Company data, ready to license' with sector, stack, team size and keyword search and a row of daily picks",
+        caption: "The marketplace: search by sector, source stack and team size",
+      },
+      {
+        src: "/projects/logitatlas/listing.jpg",
+        alt: "A sample listing for fleet telemetry snapshots showing volume, time span, company profile, availability and the seller's estimate",
+        caption: "A listing page, with sample listings labelled as samples",
+      },
+      {
+        src: "/projects/logitatlas/how-it-works.jpg",
+        alt: "How it works page headed 'From first listing to final payout' with the first of five steps",
+        caption: "How it works: five steps from discovery to payout, in one thread",
+      },
+      {
+        src: "/projects/logitatlas/pricing.jpg",
+        alt: "Pricing page headed 'Free to list. One commission when a deal completes.'",
+        caption: "Pricing: free to list, 10% from the seller when an order completes",
+      },
+      {
+        src: "/projects/logitatlas/security.jpg",
+        alt: "Security page headed 'How payments, data and accounts are protected' with cards for escrow, encrypted credentials and role-based access",
+        caption: "Security: escrow, encrypted credentials and role-based access",
+      },
+    ],
+  },
   {
     slug: "chatapp",
     title: "ChatApp",
@@ -33,7 +244,6 @@ export const projects: Project[] = [
       "A messaging platform where the people you talk to and the AI you talk to share one inbox \u2014 across a web app, a React Native app and one real-time backend.",
     description:
       "Direct and group messaging, four AI assistants, eleven character bots, WebRTC calls, LiveKit meetings and a personal AI drive, served to web and mobile from a single Bun API.",
-    thumbnail: "cyan",
     image: "/projects/chatapp/cover.jpg",
     technologies: [
       "Next.js 16",
@@ -79,7 +289,6 @@ export const projects: Project[] = [
       { label: "API routes", value: "93" },
       { label: "Data models", value: "24" },
     ],
-    gallery: ["cyan", "aurora", "emerald"],
     screenshots: [
       {
         src: "/projects/chatapp/cover.jpg",
@@ -130,10 +339,9 @@ export const projects: Project[] = [
     category: "SaaS",
     year: "2026",
     summary:
-      "Eleven browser-side AI tools that carry a microstock contributor from keyword research to a marketplace-ready upload — on their own API key.",
+      "Nineteen browser-side tools that carry a microstock contributor from keyword research to a marketplace-ready upload, with every AI call on their own API key.",
     description:
       "A tool suite for stock photographers and illustrators: research, generate, check, keyword, package and track, with every model call made from the browser against the user's own key.",
-    thumbnail: "aurora",
     image: "/projects/stockseo-studio/cover.jpg",
     technologies: [
       "Next.js 16",
@@ -151,9 +359,9 @@ export const projects: Project[] = [
     liveUrl: "https://seo.herdoydev.com/",
     featured: true,
     overview:
-      "Microstock contributors lose their day to metadata: a folder of images has to become titles, ranked keywords, descriptions and categories in whatever CSV shape each marketplace accepts. StockSEO Studio is eleven tools covering that whole loop — Keyword Research, Gap Finder and Season Planner to decide what to shoot; Prompt Studio and the Image Generator to make it; Reject Check and File Prep to get it past review; Image SEO to keyword it; Submissions and Earnings to see what it earned. The architectural decision the whole product rests on is that nothing runs on our server. Images and API keys stay in the browser, every model call goes straight from the user's tab to Gemini, OpenAI, Claude or OpenRouter with their own key, and the subscription unlocks tools rather than reselling inference. Firebase holds only auth, subscription state and the durable records — submissions, earnings and the asset library.",
+      "Microstock contributors lose their day to metadata: a folder of images has to become titles, ranked keywords, descriptions and categories in whatever CSV shape each marketplace accepts. StockSEO Studio is nineteen tools covering that whole loop in five stages. Research: Keyword Research, Gap Finder and Season Planner decide what to shoot. Create: Prompt Studio, the Image Generator, Image to Prompt and Pipelines make it. Prepare: Upscaler, Background Remover, Vectorizer, Reject Check, File Prep, Metadata Embedder, Image Converter and Image Compressor get the files ready. Describe: Image SEO and the Blog SEO Checker write the metadata. Submit: Submissions and Earnings show what it earned. The local tools are free, and a subscription unlocks the paid AI tools. The architectural decision the whole product rests on is that nothing runs on our server. Images and API keys stay in the browser, every model call goes straight from the user's tab to Gemini, OpenAI, Claude or OpenRouter with their own key, and the subscription unlocks tools rather than reselling inference. Firebase holds only auth, subscription state and the durable records — submissions, earnings and the asset library.",
     features: [
-      "Eleven tools behind one subscription, driven by a single registry",
+      "Nineteen tools in five stages, driven by a single registry; local tools free, paid AI tools behind one subscription",
       "Bring-your-own-key across four AI providers — nothing routes through us",
       "Batch a whole folder into titles, ranked keywords, descriptions and categories",
       "CSV and JSON export shaped for Adobe Stock, Shutterstock, Freepik, Dreamstime, 123RF and Vecteezy",
@@ -164,45 +372,44 @@ export const projects: Project[] = [
     challenges: [
       "The tools had to be a pipeline, not a menu. Two client-side carriers do it: an IndexedDB asset tray that moves generated images between tools with their metadata attached, and a one-shot prompt queue from Prompt Studio into the Image Generator. Pipelines then owns no logic of its own — it imports the other tools' libraries and calls them in order, so a pipeline run and a manual run can never disagree about what a good title looks like.",
       "Nobody publishes what image buyers actually search for. Rather than invent a number, every research signal names its source and carries a direct-vs-proxy flag, and proxies are rendered with the caveat attached. Two findings came out of measuring rather than assuming: Openverse clamps result counts to 240 for anonymous callers, so every term looks identically crowded, and Commons queries must be phrase-quoted — unquoted, “remote work” reports four million hits where the quoted form reports 254.",
-      "Eleven tools would normally mean eleven places to update. A single registry file is the source of truth: the landing grid, /tools/[slug], the footer, the dashboard nav and hub, and the admin free-run settings all read from it, so shipping a tool means a folder, a registry entry and a page.",
+      "Nineteen tools would normally mean nineteen places to update. A single registry file is the source of truth: the landing grid, /tools/[slug], the footer, the dashboard nav and hub, and the admin free-run settings all read from it, so shipping a tool means a folder, a registry entry and a page.",
       "Access control runs in the browser, which means it is a UX gate and not a security boundary. Firestore rules are what actually protect data, and metering is deliberately bypassable — generation runs on the user's own key, so gating it harder would cost us nothing to enforce and everything in friction.",
     ],
     results: [
-      { label: "Tools", value: "11" },
+      { label: "Tools", value: "19" },
       { label: "AI providers", value: "4" },
       { label: "Marketplace formats", value: "6" },
     ],
-    gallery: ["aurora", "violet", "cyan"],
     screenshots: [
       {
         src: "/projects/stockseo-studio/cover.jpg",
-        alt: "StockSEO Studio landing hero reading 'Metadata that gets your stock work found'",
-        caption: "The promise up front, with the privacy claim above it",
+        alt: "StockSEO Studio landing hero reading 'Make the work. Skip the busywork.' with an Open your studio button",
+        caption: "The landing hero: the promise in two lines",
       },
       {
         src: "/projects/stockseo-studio/toolkit.jpg",
-        alt: "Landing page toolkit grid showing Keyword Research, Gap Finder, Season Planner, Image SEO, Image Generator, Prompt Studio and more",
-        caption: "The toolkit grid — one registry renders every surface",
+        alt: "Tools page with cards for Keyword Research, Gap Finder, Season Planner, Image SEO, Blog SEO Checker and Image Generator",
+        caption: "The tools index: one registry renders every card",
       },
       {
         src: "/projects/stockseo-studio/image-seo.jpg",
-        alt: "Image SEO tool with provider picker, marketplace and character-limit settings, and a batch upload zone",
-        caption: "Image SEO — provider, marketplace and limits beside the drop zone",
+        alt: "Image SEO tool page describing batch titles, ranked keywords, marketplace-ready CSV and JSON export, and an API key that never leaves the browser",
+        caption: "Image SEO: a whole folder in one pass, on your own key",
       },
       {
         src: "/projects/stockseo-studio/keyword-research.jpg",
-        alt: "Keyword Research tool listing Wikipedia interest and Wikimedia Commons as sources with marketplace credential fields",
-        caption: "Research — every source named, proxies labelled as proxies",
+        alt: "Keyword Research tool page explaining that open sources are proxies and are labelled as such",
+        caption: "Research: every source named, proxies labelled as proxies",
       },
       {
         src: "/projects/stockseo-studio/pipelines.jpg",
-        alt: "Pipelines tool with selectable generate, reject check, keyword and prepare stages and a run button",
-        caption: "Pipelines — the whole loop as toggleable stages",
+        alt: "Pipelines tool page describing generate, check, keyword and prepare chained on a whole batch",
+        caption: "Pipelines: the whole loop, unattended, on a folder",
       },
       {
-        src: "/projects/stockseo-studio/dashboard.jpg",
-        alt: "Signed-in dashboard hub showing the eleven tools as cards under a welcome header",
-        caption: "The dashboard hub, grouped by where a tool sits in the day",
+        src: "/projects/stockseo-studio/pricing.jpg",
+        alt: "Pricing page headed 'One price, every tool' with a free plan and an all-access subscription",
+        caption: "Pricing: no per-image fee, because the model runs on your key",
       },
     ],
   },
@@ -216,7 +423,6 @@ export const projects: Project[] = [
       "A tarot platform pairing a free daily draw with AI-guided premium spreads, live reader consultations, and a storefront.",
     description:
       "A four-surface tarot product — free readings, paid AI spreads, live one-to-one consultations, and an e-commerce emporium — under a single midnight-sky design system.",
-    thumbnail: "nebula",
     image: "/projects/mystic-arcana/cover.jpg",
     technologies: [
       "Next.js",
@@ -250,7 +456,6 @@ export const projects: Project[] = [
       { label: "Reading modes", value: "3" },
       { label: "Product surfaces", value: "4" },
     ],
-    gallery: ["nebula", "aurora", "violet"],
     screenshots: [
       {
         src: "/projects/mystic-arcana/cover.jpg",
@@ -286,15 +491,14 @@ export const projects: Project[] = [
   },
   {
     slug: "complyremit",
-    title: "DattaRemit",
-    client: "DattaRemit",
+    title: "ComplyRemit",
+    client: "ComplyRemit",
     category: "AI",
     year: "2026",
     summary:
-      "A five-corridor remittance platform with an AI support agent that reads the customer's own account and hands off to a human mid-conversation.",
+      "A US-to-India remittance platform with an AI support agent that reads the customer's own account and hands off to a human mid-conversation.",
     description:
       "A regulated US-outbound payments platform — customer app, operator console, marketing site and mobile app over one Express API — with a tool-calling AI assistant on both sides of the support desk.",
-    thumbnail: "cyan",
     image: "/projects/complyremit/cover.jpg",
     technologies: [
       "Next.js",
@@ -311,16 +515,16 @@ export const projects: Project[] = [
       "Stripe",
       "DigitalOcean",
     ],
-    liveUrl: "https://dattaremit.com/",
+    liveUrl: "https://complyremit.com/",
     featured: true,
     overview:
-      "DattaRemit moves USD out of a US checking account and lands local currency in India, the Philippines, Vietnam, Indonesia or Nigeria — so almost every screen sits on top of KYC, an approval gate, or a payment rail. I built it as a single npm workspace: an Express 5 API on Node 24 with Prisma over PostgreSQL, three Next.js front ends (customer app, operator console, marketing site), a Stripe storefront, and an Expo mobile app covering the same customer journey. Thirteen API domains share that one server — auth, onboarding, recipients, bank accounts, KYC, payments, support, admin and webhooks. The regulated half is partner-run: Plaid for bank linking, Persona and Cybrid for identity, Cybrid for custody, FX and settlement. The piece I'm proudest of is the support layer: an AI assistant that can actually see the caller's own transfers, and that knows when to stop talking and fetch a person.",
+      "ComplyRemit, formerly DattaRemit, moves USD out of a US checking account and lands rupees in India, on a UPI ID or in a bank account. India is the live corridor today, and the platform already models four more: the Philippines, Vietnam, Indonesia and Nigeria. Almost every screen sits on top of KYC, an approval gate, or a payment rail. I built it as a single npm workspace: an Express 5 API on Node 24 with Prisma over PostgreSQL, three Next.js front ends (customer app, operator console, marketing site), a Stripe storefront, and an Expo mobile app covering the same customer journey. Thirteen API domains share that one server — auth, onboarding, recipients, bank accounts, KYC, payments, support, admin and webhooks. The regulated half is partner-run: Plaid for bank linking, Persona and Cybrid for identity, Cybrid for custody, FX and settlement. The piece I'm proudest of is the support layer: an AI assistant that can actually see the caller's own transfers, and that knows when to stop talking and fetch a person.",
     features: [
       "AI support assistant with scoped, read-only tool calling over the caller's own account",
       "Live human handoff — the bot goes silent the moment a conversation is queued",
       "Operator console with a multi-conversation support dock, approval queue and compliance 360",
       "Separate identity systems: hosted auth for customers, first-party JWT for operators",
-      "Five US-outbound corridors — INR, PHP, VND, IDR, NGN — including UPI payout for India",
+      "US to India live today, paid out to a UPI ID or an Indian bank account, with PHP, VND, IDR and NGN corridors modelled for later",
       "Plaid-tokenised bank funding, partner-run KYC, and mid-market quotes with no fee mark-up",
       "Step-up authorisation on every send: emailed 6-digit code on web, biometrics on mobile",
       "Expo/React Native app covering the same journey as the web client",
@@ -335,35 +539,39 @@ export const projects: Project[] = [
     ],
     results: [
       { label: "Support poll load", value: "−94%" },
-      { label: "Payout corridors", value: "5" },
+      { label: "Currencies modelled", value: "5" },
       { label: "API domains", value: "13" },
     ],
-    gallery: ["cyan", "violet", "aurora"],
     screenshots: [
       {
         src: "/projects/complyremit/cover.jpg",
-        alt: "DattaRemit homepage hero with a live transfer preview showing $100 converting to ₹9,565 at a $0 fee",
-        caption: "Marketing site — the quote is the hero, not a claim about it",
+        alt: "ComplyRemit homepage hero reading 'Send money at the mid-market rate to India' with personal and business tabs",
+        caption: "Marketing site: the rate claim is the headline",
       },
       {
         src: "/projects/complyremit/how-it-works.jpg",
-        alt: "Four onboarding steps: create and verify, link your US bank, add a recipient, send and track",
-        caption: "Four steps, each one a regulated gate in disguise",
+        alt: "How ComplyRemit works page headed 'From sign-up to delivery' describing verification, Plaid bank linking and sending",
+        caption: "From sign-up to delivery, each step a regulated gate",
+      },
+      {
+        src: "/projects/complyremit/pricing.jpg",
+        alt: "Pricing page headed 'Rates and fees shown before you send'",
+        caption: "Pricing: a mid-market reference rate with no margin hidden in it",
+      },
+      {
+        src: "/projects/complyremit/upi.jpg",
+        alt: "Send money to a UPI ID from the USA page explaining payout to a recipient's UPI ID",
+        caption: "UPI payout: a UPI ID instead of an account number and IFSC code",
+      },
+      {
+        src: "/projects/complyremit/accounts.jpg",
+        alt: "Homepage section 'Sending for yourself, or for a business?' with personal and business account cards",
+        caption: "Two account types with different checks: personal and business",
       },
       {
         src: "/projects/complyremit/compare.jpg",
-        alt: "Live rate table comparing DattaRemit against Wise, Remitly, Skrill and Xoom on a $1,000 transfer",
-        caption: "Pricing argued as a live comparison against named competitors",
-      },
-      {
-        src: "/projects/complyremit/payout.jpg",
-        alt: "Feature grid covering Plaid bank linking, bank or UPI payout, transparent quotes and fast settlement",
-        caption: "Plaid in, local rails out — no middle layer to explain",
-      },
-      {
-        src: "/projects/complyremit/encryption.jpg",
-        alt: "Scroll-pinned trust panel stating that personal data is AES-256 encrypted at rest and in transit",
-        caption: "Trust claims pinned one at a time, so each one lands",
+        alt: "Compare page headed 'Compare honestly' explaining how to compare any two providers",
+        caption: "A compare page that teaches the method before it shows numbers",
       },
       {
         src: "/projects/complyremit/security.jpg",
@@ -371,207 +579,6 @@ export const projects: Project[] = [
         caption: "A security page that reads like documentation, not marketing",
       },
     ],
-  },
-  {
-    slug: "nexus-saas-analytics",
-    title: "Nexus Analytics",
-    client: "Nexus Labs",
-    category: "SaaS",
-    year: "2025",
-    summary:
-      "Real-time product analytics platform processing millions of events per day.",
-    description:
-      "A multi-tenant SaaS analytics suite with live dashboards, funnels, and cohort analysis.",
-    thumbnail: "violet",
-    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Redis", "ClickHouse", "Stripe"],
-    liveUrl: "https://example.com",
-    githubUrl: "https://github.com/herdoydev",
-    featured: true,
-    overview:
-      "Nexus needed an analytics platform that could ingest high-volume event streams and surface insights in real time. I designed the ingestion pipeline, the multi-tenant data model, and a buttery-smooth dashboard experience that loads in under a second.",
-    features: [
-      "Real-time event ingestion at 5M+ events/day",
-      "Customizable funnel & cohort builder",
-      "Role-based access control for teams",
-      "Stripe-powered usage billing",
-      "Sub-second dashboard rendering with ISR",
-    ],
-    challenges: [
-      "Scaling event ingestion without ballooning costs — solved with a buffered ClickHouse pipeline.",
-      "Keeping dashboards instant on huge datasets via pre-aggregation and edge caching.",
-    ],
-    results: [
-      { label: "Faster queries", value: "12x" },
-      { label: "Dashboard load", value: "<1s" },
-      { label: "Events / day", value: "5M+" },
-    ],
-    gallery: ["violet", "cyan", "nebula"],
-  },
-  {
-    slug: "atlas-ai-support",
-    title: "Atlas Support AI",
-    client: "Atlas Commerce",
-    category: "AI",
-    year: "2025",
-    summary:
-      "An AI support agent that resolves 68% of tickets autonomously across channels.",
-    description:
-      "A retrieval-augmented support agent wired into Zendesk, Slack, and the product itself.",
-    thumbnail: "aurora",
-    technologies: ["Next.js", "Node.js", "OpenAI", "Pinecone", "LangChain", "PostgreSQL"],
-    liveUrl: "https://example.com",
-    featured: true,
-    overview:
-      "Atlas was drowning in repetitive support tickets. I built an AI agent grounded in their knowledge base that triages, answers, and escalates intelligently — with full conversation memory and human handoff.",
-    features: [
-      "RAG over 2,000+ help articles & past tickets",
-      "Multi-channel: web widget, Slack, email",
-      "Confidence-based human escalation",
-      "Analytics on deflection & CSAT",
-      "Guardrails to prevent hallucinated policy",
-    ],
-    challenges: [
-      "Preventing hallucinations on billing & policy questions using strict retrieval grounding.",
-      "Designing graceful human handoff that preserves full context.",
-    ],
-    results: [
-      { label: "Tickets auto-resolved", value: "68%" },
-      { label: "First response", value: "Instant" },
-      { label: "CSAT", value: "4.7/5" },
-    ],
-    gallery: ["aurora", "emerald", "violet"],
-  },
-  {
-    slug: "vault-fintech-mobile",
-    title: "Vault",
-    client: "Vault Finance",
-    category: "Mobile Apps",
-    year: "2024",
-    summary:
-      "A cross-platform fintech app for budgeting, payments, and savings goals.",
-    description:
-      "A polished React Native app with biometric auth, instant transfers, and live insights.",
-    thumbnail: "cyan",
-    technologies: ["React Native", "Expo", "TypeScript", "Node.js", "Plaid", "Firebase"],
-    liveUrl: "https://example.com",
-    featured: true,
-    overview:
-      "Vault wanted a beautiful, trustworthy money app. I led the mobile build end-to-end: secure onboarding, bank linking via Plaid, real-time balances, and a delightful goal-tracking experience.",
-    features: [
-      "Biometric authentication & secure storage",
-      "Bank linking with Plaid",
-      "Instant peer-to-peer transfers",
-      "Smart savings goals with projections",
-      "Push notifications & spend insights",
-    ],
-    challenges: [
-      "Meeting financial-grade security on-device while keeping UX frictionless.",
-      "Offline-first sync so balances feel instant on flaky networks.",
-    ],
-    results: [
-      { label: "App Store rating", value: "4.8★" },
-      { label: "Onboarding time", value: "90s" },
-      { label: "Crash-free", value: "99.9%" },
-    ],
-    gallery: ["cyan", "violet", "emerald"],
-  },
-  {
-    slug: "forge-dev-platform",
-    title: "Forge",
-    client: "Forge Inc.",
-    category: "Web Apps",
-    year: "2024",
-    summary:
-      "A developer collaboration platform with live previews and CI insights.",
-    description:
-      "A web app for teams to review deployments, share previews, and track build health.",
-    thumbnail: "nebula",
-    technologies: ["Next.js", "TypeScript", "tRPC", "Prisma", "PostgreSQL", "Docker"],
-    githubUrl: "https://github.com/herdoydev",
-    featured: false,
-    overview:
-      "Forge centralizes everything a dev team needs around shipping: preview environments, build status, and review workflows — in one fast, keyboard-driven interface.",
-    features: [
-      "Per-PR live preview environments",
-      "Real-time build & CI status",
-      "Keyboard-first command palette",
-      "Granular team permissions",
-    ],
-    challenges: [
-      "Streaming build logs in real time without overwhelming the client.",
-      "Designing a command palette that scales to hundreds of actions.",
-    ],
-    results: [
-      { label: "Review time", value: "-40%" },
-      { label: "Deploys / week", value: "3x" },
-      { label: "Uptime", value: "99.95%" },
-    ],
-    gallery: ["nebula", "violet", "cyan"],
-  },
-  {
-    slug: "bloom-ecommerce",
-    title: "Bloom",
-    client: "Bloom Botanicals",
-    category: "E-commerce",
-    year: "2024",
-    summary:
-      "A custom headless storefront that lifted conversion by 34%.",
-    description:
-      "A headless commerce experience with lightning-fast PDPs and a frictionless checkout.",
-    thumbnail: "emerald",
-    technologies: ["Next.js", "Shopify", "TypeScript", "Tailwind", "Stripe", "Sanity"],
-    liveUrl: "https://example.com",
-    featured: true,
-    overview:
-      "Bloom's legacy theme was slow and rigid. I rebuilt their storefront headless on Next.js + Shopify, with a custom CMS for merchandising and a checkout tuned for conversion.",
-    features: [
-      "Headless Shopify with sub-second PDPs",
-      "Visual merchandising via Sanity CMS",
-      "One-page accelerated checkout",
-      "SEO-optimized, 100 Lighthouse SEO",
-    ],
-    challenges: [
-      "Keeping cart state in sync across headless storefront and Shopify checkout.",
-      "Achieving near-perfect Core Web Vitals on image-heavy pages.",
-    ],
-    results: [
-      { label: "Conversion", value: "+34%" },
-      { label: "Page speed", value: "0.8s" },
-      { label: "Lighthouse", value: "98" },
-    ],
-    gallery: ["emerald", "sunset", "cyan"],
-  },
-  {
-    slug: "pulse-internal-ai",
-    title: "Pulse Ops",
-    client: "Pulse Logistics",
-    category: "AI",
-    year: "2023",
-    summary:
-      "An internal AI ops assistant automating logistics workflows and reporting.",
-    description:
-      "An internal agent that drafts reports, queries data, and automates routine ops tasks.",
-    thumbnail: "sunset",
-    technologies: ["Python", "FastAPI", "Next.js", "OpenAI", "PostgreSQL", "AWS"],
-    featured: false,
-    overview:
-      "Pulse's ops team spent hours on manual reporting. I built an internal assistant that connects to their warehouse data, answers natural-language questions, and automates recurring reports.",
-    features: [
-      "Natural-language querying over ops data",
-      "Scheduled automated reports",
-      "Slack-native interface",
-      "Audit trail for every action",
-    ],
-    challenges: [
-      "Safely letting an agent run parameterized queries without data leaks.",
-      "Making outputs trustworthy with cited, verifiable data.",
-    ],
-    results: [
-      { label: "Hours saved / wk", value: "20+" },
-      { label: "Report time", value: "-85%" },
-      { label: "Adoption", value: "94%" },
-    ],
-    gallery: ["sunset", "nebula", "aurora"],
   },
 ];
 

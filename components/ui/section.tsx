@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
-import { Reveal } from "@/components/effects/reveal";
 
+/** The centred fixed-width page, as sites of the period were laid out. */
 export function Container({
   children,
   className,
@@ -9,7 +9,7 @@ export function Container({
   className?: string;
 }) {
   return (
-    <div className={cn("mx-auto w-full max-w-7xl px-5 sm:px-8", className)}>
+    <div className={cn("mx-auto w-full max-w-[60rem] px-3 sm:px-4", className)}>
       {children}
     </div>
   );
@@ -25,7 +25,7 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={cn("relative py-20 sm:py-28", className)}>
+    <section id={id} className={cn("py-3", className)}>
       {children}
     </section>
   );
@@ -34,30 +34,16 @@ export function Section({
 export function SectionHeading({
   title,
   description,
-  align = "center",
   className,
 }: {
   title: React.ReactNode;
   description?: string;
-  align?: "center" | "left";
   className?: string;
 }) {
   return (
-    <Reveal
-      className={cn(
-        "flex flex-col gap-4",
-        align === "center" ? "mx-auto max-w-2xl text-center items-center" : "max-w-2xl",
-        className
-      )}
-    >
-      <h2 className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-[2.75rem] md:leading-[1.1]">
-        {title}
-      </h2>
-      {description ? (
-        <p className="text-pretty text-base leading-relaxed text-muted sm:text-lg">
-          {description}
-        </p>
-      ) : null}
-    </Reveal>
+    <div className={className}>
+      <h2 className="text-2xl sm:text-3xl">{title}</h2>
+      {description ? <p className="mt-2 max-w-2xl text-pretty">{description}</p> : null}
+    </div>
   );
 }

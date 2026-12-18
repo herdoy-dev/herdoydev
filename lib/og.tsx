@@ -1,10 +1,20 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { LogoMark } from "@/components/shared/logo";
+import { palette } from "@/lib/palette";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
+// Fredoka (SIL Open Font License, see assets/fonts/OFL.txt).
+// Read once at module scope: the fonts do not depend on request data.
+const fontDir = join(process.cwd(), "assets", "fonts");
+const fredokaMedium = readFileSync(join(fontDir, "Fredoka-Medium.ttf"));
+const fredokaBold = readFileSync(join(fontDir, "Fredoka-Bold.ttf"));
+
 /**
- * Shared branded Open Graph image (sunset palette).
+ * Shared Open Graph image: sky page, blue header bar, one yellow card.
  * Used by the site default, blog posts, and project case studies.
  */
 export function renderOgImage({
@@ -26,46 +36,43 @@ export function renderOgImage({
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "72px",
-          background: "#050509",
-          backgroundImage:
-            "radial-gradient(circle at 18% 18%, rgba(249,115,22,0.5), transparent 45%), radial-gradient(circle at 85% 85%, rgba(236,72,153,0.35), transparent 45%), radial-gradient(circle at 95% 12%, rgba(34,211,238,0.22), transparent 40%)",
-          color: "white",
-          fontFamily: "sans-serif",
+          gap: 24,
+          padding: 40,
+          background: palette.sky,
+          color: palette.ink,
+          fontFamily: "Fredoka",
         }}
       >
-        {/* header */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <div
-              style={{
-                width: 60,
-                height: 60,
-                borderRadius: 16,
-                background: "linear-gradient(135deg,#f97316,#fb7185)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 32,
-                fontWeight: 700,
-              }}
-            >
-              {">"}
-            </div>
-            <div style={{ display: "flex", fontSize: 32, fontWeight: 600 }}>
-              herdoy<span style={{ color: "#fb7185" }}>dev</span>
+        {/* header bar */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "18px 28px",
+            background: palette.blue,
+            border: `5px solid ${palette.ink}`,
+            borderRadius: 36,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <LogoMark size={76} />
+            <div style={{ display: "flex", fontSize: 54, fontWeight: 700, color: palette.white }}>
+              HerdoyDev
             </div>
           </div>
           {eyebrow ? (
             <div
               style={{
                 display: "flex",
-                fontSize: 22,
-                padding: "10px 22px",
+                fontSize: 26,
+                fontWeight: 700,
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                padding: "8px 26px",
+                background: palette.yellow,
+                border: `4px solid ${palette.ink}`,
                 borderRadius: 999,
-                border: "1px solid rgba(255,255,255,0.18)",
-                color: "#fdba74",
               }}
             >
               {eyebrow}
@@ -75,47 +82,64 @@ export function renderOgImage({
           )}
         </div>
 
-        {/* title */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+        {/* title card */}
+        <div
+          style={{
+            display: "flex",
+            flex: 1,
+            flexDirection: "column",
+            justifyContent: "space-between",
+            padding: "36px 40px",
+            background: palette.yellow,
+            border: `5px solid ${palette.ink}`,
+            borderRadius: 40,
+          }}
+        >
           <div
             style={{
               display: "flex",
-              fontSize: title.length > 60 ? 58 : 70,
+              fontSize: title.length > 60 ? 54 : 68,
               fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: "-0.02em",
-              maxWidth: 1000,
+              lineHeight: 1.1,
+              maxWidth: 1020,
             }}
           >
             {title}
           </div>
-          {tags && tags.length ? (
-            <div style={{ display: "flex", gap: 14 }}>
-              {tags.slice(0, 4).map((t) => (
-                <div
-                  key={t}
-                  style={{
-                    display: "flex",
-                    fontSize: 22,
-                    padding: "8px 18px",
-                    borderRadius: 999,
-                    background: "rgba(249,115,22,0.16)",
-                    color: "#fed7aa",
-                  }}
-                >
-                  {t}
-                </div>
-              ))}
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            {tags && tags.length ? (
+              <div style={{ display: "flex", gap: 12 }}>
+                {tags.slice(0, 4).map((t) => (
+                  <div
+                    key={t}
+                    style={{
+                      display: "flex",
+                      fontSize: 24,
+                      fontWeight: 500,
+                      padding: "4px 20px",
+                      background: palette.white,
+                      border: `3px solid ${palette.ink}`,
+                      borderRadius: 999,
+                    }}
+                  >
+                    {t}
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            <div style={{ display: "flex", fontSize: 26, fontWeight: 500 }}>
+              {footer ?? "herdoydev.com"}
             </div>
-          ) : null}
-        </div>
-
-        {/* footer */}
-        <div style={{ display: "flex", fontSize: 24, color: "#94a3b8" }}>
-          {footer ?? "herdoydev.com"}
+          </div>
         </div>
       </div>
     ),
-    { ...ogSize }
+    {
+      ...ogSize,
+      fonts: [
+        { name: "Fredoka", data: fredokaMedium, weight: 500, style: "normal" },
+        { name: "Fredoka", data: fredokaBold, weight: 700, style: "normal" },
+      ],
+    }
   );
 }

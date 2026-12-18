@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { LogoMark } from "@/components/shared/logo";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
@@ -6,21 +7,8 @@ export const contentType = "image/png";
 export default function AppleIcon() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: 110,
-          fontWeight: 700,
-          color: "white",
-          background: "linear-gradient(135deg,#f97316,#fb7185)",
-          fontFamily: "monospace",
-        }}
-      >
-        {">"}
+      <div style={{ width: "100%", height: "100%", display: "flex" }}>
+        <LogoMark size={180} />
       </div>
     ),
     { ...size }
