@@ -14,7 +14,7 @@ export const siteConfig = {
   author: "Herdoy",
   authorFullName: "Md Herdoy Almamun",
   /** Date of the last content change to the static pages; used by the sitemap. */
-  updatedAt: "2026-12-18",
+  updatedAt: "2026-12-24",
   keywords: [
     "Full Stack Developer",
     "Web Development Services",

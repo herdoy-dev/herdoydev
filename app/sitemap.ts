@@ -21,6 +21,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.8 },
   ];
 
+  // Hue Sort: the game's own page plus the policy pages Google Play links to.
+  const hueSortRoutes: MetadataRoute.Sitemap = [
+    { url: `${base}/hue-sort`, lastModified: siteUpdated, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/hue-sort/privacy`, lastModified: siteUpdated, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/hue-sort/terms`, lastModified: siteUpdated, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/hue-sort/support`, lastModified: siteUpdated, changeFrequency: "yearly", priority: 0.4 },
+  ];
+
   const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({
     url: `${base}/portfolio/${p.slug}`,
     lastModified: siteUpdated,
@@ -36,5 +44,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...routes, ...projectRoutes, ...blogRoutes];
+  return [...routes, ...hueSortRoutes, ...projectRoutes, ...blogRoutes];
 }
