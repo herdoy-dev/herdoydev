@@ -41,8 +41,8 @@ const sections: LegalSection[] = [
     heading: "Advertising",
     body: [
       "Hue Sort is free and is paid for by advertising, shown through Google AdMob. When an ad is requested or shown, Google collects and processes data on its own behalf. This can include your device's advertising ID, IP address (from which an approximate location is derived), device and app information, and how you interact with ads. Google uses this to deliver and measure ads and to prevent fraud, and may use it to personalise ads where the law and your choices allow.",
-      "Where consent is required, including in the European Economic Area, the United Kingdom and Switzerland, the game shows Google's consent form before any ads are loaded. You can refuse personalised advertising there.",
-      "Reward videos are always optional: you choose to watch one to earn gems, double a level's coins or get an extra spin. The game works without them.",
+      "Where consent is required, including in the European Economic Area, the United Kingdom and Switzerland, the game shows Google's consent form before any ads are loaded. You can refuse personalised advertising there, and change your choice at any time in the game's Settings under Ad privacy choices (shown where consent applies).",
+      "Hue Sort shows three kinds of ads: a full-screen ad between some levels, an occasional ad while the game is opening, and reward videos. Reward videos are always optional: you choose to watch one to earn gems, double a level's coins, get an extra spin, or get more undos, an extra tube or a hint. The game works without them.",
       "Google explains how it uses this data at policies.google.com/technologies/partner-sites, and its privacy policy is at policies.google.com/privacy.",
     ],
   },
@@ -62,15 +62,15 @@ const sections: LegalSection[] = [
     heading: "Your choices",
     points: [
       "Reset or delete your advertising ID, or opt out of ad personalisation, in your device settings (on Android: Settings, Google, Ads)",
-      "Refuse personalised ads in Google's consent form where it is shown",
+      "Refuse personalised ads in Google's consent form where it is shown, or change your choice later under Ad privacy choices in the game's Settings",
       "Turn notifications, sound and vibration off in the game's Settings",
-      "Erase your game data with Reset progress in the game's Settings, or by uninstalling the game",
+      "Erase your progress with Reset progress in the game's Settings (opened from the home screen), or remove everything by clearing the app's storage or uninstalling the game",
     ],
   },
   {
     heading: "Deleting your data",
     body: [
-      "Because your game data exists only on your device, deleting it is in your hands: use Reset progress in Settings, clear the app's storage, or uninstall the game. We hold no copy and so have nothing further to delete. For data that Google holds through its ad service, use the controls in your Google account and device settings.",
+      "Because your game data exists only on your device, deleting it is in your hands: use Reset progress in Settings to erase your progress, or clear the app's storage or uninstall the game to remove everything including settings. We hold no copy and so have nothing further to delete. For data that Google holds through its ad service, use the controls in your Google account and device settings.",
     ],
   },
   {

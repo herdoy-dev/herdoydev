@@ -11,7 +11,7 @@ import { pageMetadata, breadcrumbSchema } from "@/lib/seo";
 
 const PATH = "/hue-sort";
 const DESCRIPTION =
-  "Hue Sort is a free colour-sorting puzzle game for Android: 100 levels, 30 ball themes, 30 animated backgrounds, and nothing to buy.";
+  "Hue Sort is a free colour-sorting puzzle game for Android: 300 levels (150 campaign levels and 150 Adventure stages) plus a daily puzzle, 30 ball themes and 30 animated backgrounds. Free with ads, and nothing to buy.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Hue Sort: a Free Colour-Sorting Puzzle Game",
@@ -21,10 +21,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const facts = [
-  { title: "100 levels", text: "Every level is generated to be solvable, and each return to a board size is harder than the last." },
+  { title: "300 levels", text: "150 campaign levels and 150 Adventure stages, plus a daily puzzle. Every one is checked by a solver, and each is harder than the one before." },
   { title: "30 ball themes", text: "Jelly, marble, cut gems, ghosts, fruit, animals and more, all drawn as 3D balls." },
   { title: "30 animated backgrounds", text: "Winter cabins, ringed planets, sunset seas and neon skies that move behind the puzzle." },
-  { title: "Nothing to buy", text: "Coins come from playing and gems from optional reward videos. There are no purchases." },
+  { title: "Free with ads", text: "Coins come from playing and gems from optional reward videos. The game shows ads; there are no purchases." },
 ];
 
 const shots = [

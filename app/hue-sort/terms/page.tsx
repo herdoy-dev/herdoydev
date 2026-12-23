@@ -17,6 +17,7 @@ const sections: LegalSection[] = [
     heading: "Using the game",
     body: [
       "HerdoyDev gives you a personal, non-exclusive, non-transferable licence to install and play Hue Sort on devices you own or control, for your own entertainment. The game is free to download and free to play.",
+      "Hue Sort is a general-audience game and is not directed at children under 13. If you are under the age of majority where you live, play with the permission of a parent or guardian.",
     ],
   },
   {

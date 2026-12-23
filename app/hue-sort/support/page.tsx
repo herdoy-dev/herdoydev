@@ -65,7 +65,7 @@ const sections: LegalSection[] = [
   {
     heading: "How do I delete my data?",
     body: [
-      "Open Settings and choose Reset progress, or uninstall the game. Everything the game stores lives on your device, so this removes all of it. See the Privacy Policy for the data Google's ad service handles.",
+      "Open Settings from the home screen and choose Reset progress. This erases your levels, stars, coins, gems and themes. To remove everything, including settings, clear the app's storage or uninstall the game. Everything the game stores lives on your device. See the Privacy Policy for the data Google's ad service handles.",
     ],
   },
 ];
