@@ -1,8 +1,9 @@
 import type { AppEntry } from "@/types/apps";
 import { snowDayCalculator } from "@/constants/apps/snow-day-calculator";
+import { squareFootageCalculator } from "@/constants/apps/square-footage-calculator";
 
 /** Mobile apps with their own pages on this site. One file per app. */
-export const apps: AppEntry[] = [snowDayCalculator];
+export const apps: AppEntry[] = [snowDayCalculator, squareFootageCalculator];
 
 export function getApp(slug: string) {
   return apps.find((a) => a.slug === slug);
