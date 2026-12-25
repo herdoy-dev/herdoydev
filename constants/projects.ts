@@ -1,4 +1,5 @@
 import type { Project, ProjectCategory } from "@/types";
+import { apps } from "@/constants/apps";
 
 export const projectCategories: (ProjectCategory | "All")[] = [
   "All",
@@ -646,6 +647,8 @@ export const projects: Project[] = [
       },
     ],
   },
+  // Mobile apps with their own pages: each case study lives in constants/apps.
+  ...apps.map((app) => app.project),
 ];
 
 export function getProject(slug: string) {

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/constants/site";
 import { projects } from "@/constants/projects";
 import { blogPosts } from "@/constants/blog";
+import { apps } from "@/constants/apps";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url;
@@ -29,6 +30,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/hue-sort/support`, lastModified: siteUpdated, changeFrequency: "yearly", priority: 0.4 },
   ];
 
+  // The other mobile apps: the same four pages each, from the registry.
+  const appRoutes: MetadataRoute.Sitemap = apps.flatMap((app) => [
+    { url: `${base}/${app.slug}`, lastModified: siteUpdated, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/${app.slug}/privacy`, lastModified: siteUpdated, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/${app.slug}/terms`, lastModified: siteUpdated, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/${app.slug}/support`, lastModified: siteUpdated, changeFrequency: "yearly", priority: 0.4 },
+  ]);
+
   const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({
     url: `${base}/portfolio/${p.slug}`,
     lastModified: siteUpdated,
@@ -44,5 +53,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...routes, ...hueSortRoutes, ...projectRoutes, ...blogRoutes];
+  return [...routes, ...hueSortRoutes, ...appRoutes, ...projectRoutes, ...blogRoutes];
 }
