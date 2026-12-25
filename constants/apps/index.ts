@@ -7,9 +7,10 @@ import { rebusPuzzles } from "@/constants/apps/rebus-puzzles";
 import { colorBlindTest } from "@/constants/apps/color-blind-test";
 import { morseBinaryTranslator } from "@/constants/apps/morse-binary-translator";
 import { kingsCup } from "@/constants/apps/kings-cup";
+import { wordLadder } from "@/constants/apps/word-ladder";
 
 /** Mobile apps with their own pages on this site. One file per app. */
-export const apps: AppEntry[] = [snowDayCalculator, squareFootageCalculator, cpsTest, peptideCalculator, rebusPuzzles, colorBlindTest, morseBinaryTranslator, kingsCup];
+export const apps: AppEntry[] = [snowDayCalculator, squareFootageCalculator, cpsTest, peptideCalculator, rebusPuzzles, colorBlindTest, morseBinaryTranslator, kingsCup, wordLadder];
 
 export function getApp(slug: string) {
   return apps.find((a) => a.slug === slug);
