@@ -5,9 +5,10 @@ import { cpsTest } from "@/constants/apps/cps-test";
 import { peptideCalculator } from "@/constants/apps/peptide-calculator";
 import { rebusPuzzles } from "@/constants/apps/rebus-puzzles";
 import { colorBlindTest } from "@/constants/apps/color-blind-test";
+import { morseBinaryTranslator } from "@/constants/apps/morse-binary-translator";
 
 /** Mobile apps with their own pages on this site. One file per app. */
-export const apps: AppEntry[] = [snowDayCalculator, squareFootageCalculator, cpsTest, peptideCalculator, rebusPuzzles, colorBlindTest];
+export const apps: AppEntry[] = [snowDayCalculator, squareFootageCalculator, cpsTest, peptideCalculator, rebusPuzzles, colorBlindTest, morseBinaryTranslator];
 
 export function getApp(slug: string) {
   return apps.find((a) => a.slug === slug);
