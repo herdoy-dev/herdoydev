@@ -59,7 +59,14 @@ export function Footer() {
         </div>
 
         <p className="mt-5 text-center text-sm">
-          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.{" "}
+          <Link href="/privacy" className="link">
+            Privacy policy
+          </Link>{" "}
+          ·{" "}
+          <Link href="/terms" className="link">
+            Terms of use
+          </Link>
         </p>
       </Container>
     </footer>

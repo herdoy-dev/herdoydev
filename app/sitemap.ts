@@ -20,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/about`, lastModified: siteUpdated, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/contact`, lastModified: siteUpdated, changeFrequency: "yearly", priority: 0.6 },
     { url: `${base}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/privacy`, lastModified: new Date("2026-12-28"), changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/terms`, lastModified: new Date("2026-12-28"), changeFrequency: "yearly", priority: 0.3 },
   ];
 
   // Hue Sort: the game's own page plus the policy pages Google Play links to.

@@ -22,6 +22,8 @@ export function GET() {
     `- [About](${base}/about): background, skills and values`,
     `- [Blog](${base}/blog): notes on building software`,
     `- [Contact](${base}/contact): start a project`,
+    `- [Privacy policy](${base}/privacy): what this website collects and how it is used`,
+    `- [Terms of use](${base}/terms): the terms for using this website`,
     "",
     "## Services",
     "",
