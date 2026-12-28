@@ -11,6 +11,8 @@ export type SiteLegalSection = {
   body?: string[];
   /** Bullet points, shown after the paragraphs. */
   points?: string[];
+  /** External links, shown last. */
+  links?: { label: string; href: string }[];
 };
 
 const appLinks = [
@@ -66,6 +68,22 @@ export function SiteLegalPage({
                     <ul className="flex list-disc flex-col gap-2 pl-5 text-base leading-[1.6]">
                       {section.points.map((point) => (
                         <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {section.links ? (
+                    <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                      {section.links.map((link) => (
+                        <li key={link.href}>
+                          <a
+                            href={link.href}
+                            className="link"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {link.label}
+                          </a>
+                        </li>
                       ))}
                     </ul>
                   ) : null}
